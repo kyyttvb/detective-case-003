@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>THE DOUBLE AGENT — CASE 003: THE DETECTIVE</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-noir: #090a0e;
+    --amber: #d9a05b;
+    --amber-bright: #f2c57c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-noir);
+    color: #e5e7eb;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .font-serif-noir { font-family: 'Playfair Display', Georgia, serif; }
+  .font-typewriter { font-family: 'Special Elite', 'Courier Prime', monospace; }
+  .font-mono-doc { font-family: 'Courier Prime', 'Courier New', monospace; }
+
+  .noir-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 22% 18%, rgba(217, 160, 91, 0.14), transparent 42%),
+      radial-gradient(circle at 82% 76%, rgba(30, 58, 138, 0.18), transparent 48%),
+      linear-gradient(160deg, #0b0d13 0%, #141720 55%, #090a0e 100%);
+  }
+  .noir-vignette::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.82) 100%);
+    z-index: 4;
+  }
+  .app-layer {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .noir-card {
+    background: rgba(15, 18, 26, 0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(217, 160, 91, 0.28);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .paper-sheet {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(120, 88, 45, 0.12), transparent 40%),
+      linear-gradient(135deg, #f1e8d2 0%, #e4d5b3 55%, #d6c39b 100%);
+    color: #1f1b16;
+    border: 1px solid rgba(110, 88, 52, 0.48);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.68), inset 0 0 32px rgba(120, 95, 55, 0.22);
+  }
+  .btn-noir {
+    background: linear-gradient(180deg, #d2984d 0%, #9b6625 100%);
+    color: #0b0d12;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    border: 1px solid #f2c57c;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    transition: all 0.2s ease;
+  }
+  .btn-noir:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-noir:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-secondary {
+    background: rgba(27, 33, 46, 0.9);
+    color: #e5e7eb;
+    border: 1px solid rgba(217, 160, 91, 0.35);
+    transition: all 0.2s ease;
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: rgba(42, 50, 68, 0.95);
+    border-color: rgba(242, 197, 124, 0.72);
+  }
+  @keyframes phoneVibrate {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    15% { transform: translate(-3px, 1px) rotate(-0.8deg); }
+    30% { transform: translate(3px, -1px) rotate(0.8deg); }
+    45% { transform: translate(-3px, -1px) rotate(-1deg); }
+    60% { transform: translate(3px, 1px) rotate(1deg); }
+    75% { transform: translate(-2px, 1px) rotate(-0.5deg); }
+    90% { transform: translate(2px, -1px) rotate(0.5deg); }
+  }
+  .vibrating { animation: phoneVibrate 0.36s infinite; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in { animation: fadeIn 0.45s ease forwards; }
+  .ending-line {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: endingReveal 1.2s ease forwards;
+  }
+  @keyframes endingReveal { to { opacity: 1; transform: translateY(0); } }
+  @keyframes stampSlam {
+    0% { opacity: 0; transform: scale(2.6) rotate(-14deg); }
+    70% { opacity: 1; transform: scale(0.95) rotate(-6deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+  }
+  .animate-stamp { animation: stampSlam 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  @keyframes pinShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+  .pin-shake { animation: pinShake 0.4s ease; }
+  .monitor-stage {
+    width: min(96vw, calc((100vh - 82px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+  }
+  .monitor-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+  }
+  .monitor-viewport {
+    position: absolute;
+    top: 14%;
+    left: 9.5%;
+    width: 81%;
+    height: 71%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 14px 18px;
+    color: #0f172a;
+    background: rgba(248, 250, 252, 0.92);
+    scrollbar-width: thin;
+    scrollbar-color: #475569 rgba(15, 23, 42, 0.12);
+  }
+</style>
+</head>
+<body class="noir-vignette">
+
+<div id="noirBackdrop" class="noir-backdrop"></div>
+
+<div class="app-layer">
+  <!-- Persistent HUD -->
+  <header id="topHud" class="hidden sticky top-0 z-30 w-full bg-[#090b10]/90 backdrop-blur-md border-b border-amber-500/25 px-3 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse shadow-[0_0_8px_#dc2626]"></div>
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.22em] text-amber-400/85 font-mono-doc">CASE 003: THE DETECTIVE</div>
+          <div id="hudChapterTitle" class="text-xs sm:text-sm font-serif-noir font-bold text-stone-100">CHAPTER 01 — THE PHOTOGRAPH</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 bg-slate-900/85 border border-amber-500/25 rounded-full px-3 py-1.5">
+          <button id="btnMute" onclick="AudioEngine.toggleMute()" title="Mute / Unmute" class="text-amber-300 hover:text-amber-100 text-sm">🔊</button>
+          <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.85"
+            oninput="AudioEngine.setVolume(this.value)"
+            class="w-16 sm:w-24 accent-amber-500 cursor-pointer h-1.5 bg-slate-700 rounded-lg" />
+        </div>
+        <button onclick="NotebookUI.open()" class="relative btn-secondary rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold tracking-wider flex items-center gap-2">
+          <span>📓</span>
+          <span class="hidden sm:inline">DETECTIVE'S NOTEBOOK</span>
+          <span class="sm:hidden">NOTES</span>
+          <span id="notebookBadge" class="hidden absolute -top-1.5 -right-1.5 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">NEW</span>
+        </button>
+        <button onclick="UI.openResetModal()" class="text-xs text-stone-400 hover:text-red-400 border border-stone-700 hover:border-red-500/50 rounded-lg px-2.5 py-1.5 transition">
+          ↺ Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage" class="flex-1 flex flex-col items-center justify-center w-full px-3 sm:px-6 py-5 sm:py-8"></main>
+</div>
+
+<div id="toastContainer" class="fixed top-16 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+<!-- Notebook Modal -->
+<div id="notebookModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+  <div class="paper-sheet w-full max-w-3xl max-h-[88vh] rounded-xl flex flex-col overflow-hidden animate-fade-in">
+    <div class="bg-[#211b15] text-amber-100 px-5 py-4 flex items-center justify-between border-b-2 border-amber-700/60">
+      <div>
+        <div class="text-[11px] font-mono-doc tracking-[0.25em] text-amber-400">CASE 003 — CONFIDENTIAL FILE</div>
+        <h2 class="text-xl font-serif-noir font-bold">DETECTIVE'S NOTEBOOK</h2>
+      </div>
+      <button onclick="NotebookUI.close()" class="text-amber-200 hover:text-white text-2xl leading-none px-2">&times;</button>
+    </div>
+    <div class="flex bg-[#d7c8a5] border-b border-amber-900/30 font-mono-doc text-xs sm:text-sm font-bold">
+      <button id="nbTabSuspects" onclick="NotebookUI.switchTab('suspects')" class="flex-1 py-3 border-b-2 border-red-800 bg-[#efe6d0] text-red-950">SUSPECTS</button>
+      <button id="nbTabEvidence" onclick="NotebookUI.switchTab('evidence')" class="flex-1 py-3 border-b-2 border-transparent text-stone-700">EVIDENCE</button>
+      <button id="nbTabTimeline" onclick="NotebookUI.switchTab('timeline')" class="flex-1 py-3 border-b-2 border-transparent text-stone-700">TIMELINE</button>
+    </div>
+    <div id="notebookContent" class="p-5 overflow-y-auto flex-1 font-mono-doc text-sm leading-relaxed space-y-4"></div>
+    <div class="bg-[#d7c8a5] px-5 py-3 border-t border-amber-900/30 flex justify-end">
+      <button onclick="NotebookUI.close()" class="bg-[#211b15] hover:bg-[#352b21] text-amber-100 px-5 py-2 rounded-lg text-xs font-bold tracking-wider">CLOSE NOTEBOOK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div id="modalOverlay" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+  <div id="modalBox" class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl animate-fade-in"></div>
+</div>
+
+<!-- Reset Modal -->
+<div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="noir-card max-w-md w-full rounded-xl p-6 text-center space-y-4">
+    <h3 class="text-xl font-serif-noir font-bold text-amber-300">Reset Case 003?</h3>
+    <p class="text-sm text-stone-300">All progress, trainee profile, and notebook entries will be cleared.</p>
+    <div class="flex justify-center gap-3 pt-2">
+      <button onclick="UI.closeResetModal()" class="btn-secondary px-5 py-2 rounded-lg text-sm">Cancel</button>
+      <button onclick="Game.reset()" class="bg-red-700 hover:bg-red-600 text-white font-bold px-5 py-2 rounded-lg text-sm">Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- Show Answers Confirmation Modal -->
+<div id="showAnswersModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="noir-card max-w-md w-full rounded-xl p-6 text-center space-y-4 border border-amber-500/40">
+    <h3 class="text-xl font-serif-noir font-bold text-amber-300">Are you sure?</h3>
+    <p class="text-sm text-stone-300">Do you really want to reveal the answers for this task?</p>
+    <div class="flex justify-center gap-3 pt-2">
+      <button onclick="UI.closeShowAnswersModal()" class="btn-secondary px-5 py-2 rounded-lg text-sm">Cancel</button>
+      <button onclick="UI.confirmShowAnswers()" class="btn-noir px-5 py-2 rounded-lg text-sm uppercase">Yes, Show Answers</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   AUDIO ENGINE — Clean HTML5 Audio
+   ========================================================================= */
+const AudioEngine = {
+  audio: null,
+  muted: false,
+  volume: 0.85,
+
+  stopAll() {
+    if (this.audio) {
+      try {
+        this.audio.pause();
+        this.audio.currentTime = 0;
+        this.audio.onended = null;
+      } catch (e) {}
+      this.audio = null;
+    }
+  },
+
+  setVolume(val) {
+    this.volume = parseFloat(val);
+    if (this.volume > 0 && this.muted) {
+      this.muted = false;
+      document.getElementById('btnMute').textContent = '🔊';
+    }
+    if (this.audio) this.audio.volume = this.muted ? 0 : this.volume;
+  },
+
+  toggleMute() {
+    this.muted = !this.muted;
+    document.getElementById('btnMute').textContent = this.muted ? '🔇' : '🔊';
+    if (this.audio) this.audio.volume = this.muted ? 0 : this.volume;
+  },
+
+  play(src, { loop = false, onEnded = null, onError = null } = {}) {
+    this.stopAll();
+    const el = new Audio(src);
+    el.loop = loop;
+    el.volume = this.muted ? 0 : this.volume;
+    this.audio = el;
+    el.onended = () => {
+      if (this.audio === el) this.audio = null;
+      if (onEnded) onEnded();
+    };
+    el.onerror = () => {
+      if (onError) onError();
+    };
+    const p = el.play();
+    if (p && p.catch) p.catch(() => { if (onError) onError(); });
+  },
+
+  playTone(freq = 500, dur = 0.08, type = 'triangle') {
+    if (this.muted || this.volume <= 0.01) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      g.gain.setValueAtTime(0.03 * this.volume, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + dur + 0.02);
+    } catch (e) {}
+  }
+};
+
+/* =========================================================================
+   TYPEWRITER
+   ========================================================================= */
+const Typewriter = {
+  timer: null,
+  skipFn: null,
+  cancel() {
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    this.skipFn = null;
+  },
+  run(el, text, onDone = null, speed = 22) {
+    this.cancel();
+    if (!el) return;
+    el.textContent = '';
+    let i = 0;
+    const finish = () => {
+      this.cancel();
+      el.textContent = text;
+      if (onDone) onDone();
+    };
+    this.skipFn = finish;
+    this.timer = setInterval(() => {
+      if (i < text.length) {
+        el.textContent += text.charAt(i);
+        if (text.charAt(i) !== ' ' && i % 3 === 0) AudioEngine.playTone(460 + Math.random() * 140, 0.02);
+        i++;
+      } else {
+        finish();
+      }
+    }, speed);
+  },
+  skip() { if (this.skipFn) this.skipFn(); }
+};
+
+/* =========================================================================
+   STATE & GAME
+   ========================================================================= */
+const STORAGE_KEY = 'double_agent_case003_v2';
+
+function initialState() {
+  return {
+    scene: 'c1_photo',
+    traineeName: '',
+    c1: {
+      callHandled: false,
+      hotelSearched: false,
+      carterStep: 0,
+      carterHistory: [],
+      grammarDone: false
+    },
+    c2: {
+      officeStep: 0,
+      packInspected: false,
+      unlocked: false,
+      carterStep: 0,
+      carterHistory: [],
+      grammarDone: false
+    },
+    c3: {
+      qIndex: 0,
+      archiveUnlocked: false,
+      victorFound: false,
+      carterDone: false
+    },
+    c4: {
+      noticeSent: false,
+      pushedThrough: false,
+      grammarDone: false
+    },
+    c5: {
+      officeDone: false,
+      boardQ1: false,
+      boardQ2: false,
+      callDone: false,
+      forensicsDone: false
+    },
+    notebook: {
+      suspects: {
+        'Detective Carter': ['Senior mentor. Claims he met Adrian Cole to investigate leaks, though access logs look suspicious.'],
+        'Adrian Cole': ['Private security consultant. Stayed at Night Star Hotel (Room 307).']
+      },
+      evidence: [],
+      timeline: []
+    },
+    unreadNotes: false
+  };
+}
+
+let State = initialState();
+
+const Game = {
+  trainee() { return (State.traineeName && State.traineeName.trim()) || 'Detective'; },
+  save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(State)); } catch (e) {} },
+  load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (p && p.scene) State = Object.assign(initialState(), p);
+    } catch (e) {}
+  },
+  reset() {
+    AudioEngine.stopAll();
+    Typewriter.cancel();
+    localStorage.removeItem(STORAGE_KEY);
+    State = initialState();
+    UI.closeResetModal();
+    this.goTo('c1_photo');
+  },
+  addEvidence(id, title, detail) {
+    if (!State.notebook.evidence.some(e => e.id === id)) {
+      State.notebook.evidence.push({ id, title, detail });
+      State.unreadNotes = true;
+      UI.updateBadge();
+      this.save();
+    }
+  },
+  addTimeline(time, text) {
+    if (!State.notebook.timeline.some(t => t.text === text)) {
+      State.notebook.timeline.push({ time, text });
+      State.unreadNotes = true;
+      UI.updateBadge();
+      this.save();
+    }
+  },
+  setSuspectNotes(name, lines) {
+    State.notebook.suspects[name] = lines;
+    State.unreadNotes = true;
+    UI.updateBadge();
+    this.save();
+  },
+  goTo(scene) {
+    AudioEngine.stopAll();
+    Typewriter.cancel();
+    UI.closeModal();
+    State.scene = scene;
+    this.save();
+    this.render();
+  },
+  render() {
+    const hud = document.getElementById('topHud');
+    const titleEl = document.getElementById('hudChapterTitle');
+    hud.classList.toggle('hidden', State.scene === 'ending');
+    UI.updateBadge();
+
+    const titles = {
+      c1_photo: 'CHAPTER 01 — THE PHOTOGRAPH',
+      c1_phone: 'CHAPTER 01 — INCOMING CALL',
+      c1_profile: 'CHAPTER 01 — TRAINEE RECORD',
+      c1_hotel: 'CHAPTER 01 — NIGHT STAR HOTEL DATABASE',
+      c1_carter: 'CHAPTER 01 — CONFRONTING CARTER',
+      c1_grammar: 'CHAPTER 01 — GRAMMAR: GERUND OR INFINITIVE?',
+      c2_office: 'CHAPTER 02 — THE MISSING FILE',
+      c2_pack: 'CHAPTER 02 — UNIDENTIFIED DEVICE PACK',
+      c2_lock: 'CHAPTER 02 — DEVICE LOCK PASSCODE',
+      c2_phone: 'CHAPTER 02 — RECOVERED PHONE LOGS',
+      c2_carter: 'CHAPTER 02 — CARTER\'S WARNING',
+      c2_grammar: 'CHAPTER 02 — GRAMMAR: BARE INFINITIVE',
+      c3_caller: 'CHAPTER 03 — THE CALLER',
+      c3_archive: 'CHAPTER 03 — POLICE ARCHIVE SEARCH',
+      c3_carter: 'CHAPTER 03 — AFTER THE ARCHIVE',
+      c4_notice: 'CHAPTER 04 — CALLING ADRIAN COLE',
+      c4_interrogation: 'CHAPTER 04 — THE INTERROGATION',
+      c4_grammar: 'CHAPTER 04 — GRAMMAR: FIND THE MISTAKE',
+      c5_office: 'CHAPTER 05 — CARTER\'S OFFICE',
+      c5_board: 'CHAPTER 05 — EVIDENCE BOARD',
+      c5_call: 'CHAPTER 05 — FINAL CALL',
+      c5_forensics: 'CHAPTER 05 — CASE RESOLUTION',
+      ending: 'CASE 003 — CASE SOLVED'
+    };
+    if (titles[State.scene]) titleEl.textContent = titles[State.scene];
+
+    const fn = {
+      c1_photo: () => Scenes.c1Photo(),
+      c1_phone: () => Scenes.c1Phone(),
+      c1_profile: () => Scenes.c1Profile(),
+      c1_hotel: () => Scenes.c1Hotel(),
+      c1_carter: () => Scenes.c1Carter(),
+      c1_grammar: () => Scenes.c1Grammar(),
+      c2_office: () => Scenes.c2Office(),
+      c2_pack: () => Scenes.c2Pack(),
+      c2_lock: () => Scenes.c2Lock(),
+      c2_phone: () => Scenes.c2Phone(),
+      c2_carter: () => Scenes.c2Carter(),
+      c2_grammar: () => Scenes.c2Grammar(),
+      c3_caller: () => Scenes.c3Caller(),
+      c3_archive: () => Scenes.c3Archive(),
+      c3_carter: () => Scenes.c3Carter(),
+      c4_notice: () => Scenes.c4Notice(),
+      c4_interrogation: () => Scenes.c4Interrogation(),
+      c4_grammar: () => Scenes.c4Grammar(),
+      c5_office: () => Scenes.c5Office(),
+      c5_board: () => Scenes.c5Board(),
+      c5_call: () => Scenes.c5Call(),
+      c5_forensics: () => Scenes.c5Forensics(),
+      ending: () => Scenes.ending()
+    }[State.scene];
+
+    if (fn) fn();
+    else Scenes.c1Photo();
+  }
+};
+
+/* =========================================================================
+   UI & NOTEBOOK
+   ========================================================================= */
+const UI = {
+  toast(title, msg, danger = false) {
+    const c = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = `pointer-events-auto border ${danger ? 'border-red-500/80 bg-red-950/90' : 'border-amber-400/80 bg-[#141824]/95'} rounded-xl px-4 py-3 shadow-2xl animate-fade-in`;
+    el.innerHTML = `<div class="text-[10px] font-mono-doc uppercase tracking-widest font-bold ${danger ? 'text-red-300' : 'text-amber-400'}">${title}</div><div class="text-xs sm:text-sm text-stone-100 mt-0.5">${msg}</div>`;
+    c.appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.35s'; setTimeout(() => el.remove(), 350); }, 4000);
+  },
+  openModal(html) {
+    document.getElementById('modalBox').innerHTML = html;
+    document.getElementById('modalOverlay').classList.remove('hidden');
+  },
+  closeModal() {
+    document.getElementById('modalOverlay').classList.add('hidden');
+    document.getElementById('modalBox').innerHTML = '';
+  },
+  openResetModal() { document.getElementById('resetModal').classList.remove('hidden'); },
+  closeResetModal() { document.getElementById('resetModal').classList.add('hidden'); },
+  _showAnswersCb: null,
+  askShowAnswers(cb) {
+    this._showAnswersCb = cb;
+    document.getElementById('showAnswersModal').classList.remove('hidden');
+  },
+  closeShowAnswersModal() {
+    this._showAnswersCb = null;
+    document.getElementById('showAnswersModal').classList.add('hidden');
+  },
+  confirmShowAnswers() {
+    const fn = this._showAnswersCb;
+    this.closeShowAnswersModal();
+    if (fn) fn();
+  },
+  updateBadge() {
+    const b = document.getElementById('notebookBadge');
+    if (b) b.classList.toggle('hidden', !State.unreadNotes);
+  }
+};
+
+const NotebookUI = {
+  tab: 'suspects',
+  open() {
+    State.unreadNotes = false;
+    UI.updateBadge();
+    Game.save();
+    document.getElementById('notebookModal').classList.remove('hidden');
+    this.switchTab(this.tab);
+  },
+  close() { document.getElementById('notebookModal').classList.add('hidden'); },
+  switchTab(t) {
+    this.tab = t;
+    ['suspects', 'evidence', 'timeline'].forEach(k => {
+      const btn = document.getElementById('nbTab' + k[0].toUpperCase() + k.slice(1));
+      btn.className = k === t
+        ? 'flex-1 py-3 border-b-2 border-red-800 bg-[#efe6d0] text-red-950'
+        : 'flex-1 py-3 border-b-2 border-transparent text-stone-700';
+    });
+    const el = document.getElementById('notebookContent');
+    if (t === 'suspects') {
+      el.innerHTML = Object.entries(State.notebook.suspects).map(([name, lines]) => `
+        <div class="border-b border-amber-900/25 pb-3">
+          <div class="font-bold text-red-900 uppercase">▸ ${name}</div>
+          <ul class="list-disc pl-5 mt-1 space-y-1 text-stone-800">${lines.map(l => `<li>${l}</li>`).join('')}</ul>
+        </div>
+      `).join('');
+    } else if (t === 'evidence') {
+      el.innerHTML = State.notebook.evidence.length
+        ? State.notebook.evidence.map(e => `<div class="bg-[#e3d4b0]/75 border border-amber-900/30 rounded-lg p-3"><div class="font-bold text-red-900 text-xs uppercase">${e.title}</div><div class="text-stone-900 mt-1">${e.detail}</div></div>`).join('')
+        : '<p class="italic text-stone-600">No evidence logged yet.</p>';
+    } else {
+      el.innerHTML = State.notebook.timeline.length
+        ? `<div class="space-y-2 border-l-2 border-red-800/60 pl-4">${State.notebook.timeline.map(x => `<div><span class="font-bold text-red-900">${x.time}</span> — <span class="text-stone-900">${x.text}</span></div>`).join('')}</div>`
+        : '<p class="italic text-stone-600">No timeline entries yet.</p>';
+    }
+  }
+};
+
+function norm(s) {
+  return (s || '').toLowerCase().trim().replace(/[.,!?]+$/g, '').replace(/\s+/g, ' ');
+}
+function avatarSvg(initials, accent = '#d9a05b', size = 'w-14 h-14') {
+  return `<div class="${size} rounded-full flex items-center justify-center font-serif-noir font-bold text-lg shrink-0 border-2 shadow-lg" style="background:linear-gradient(145deg,#1e2433,#0d1017);border-color:${accent};color:${accent};">${initials}</div>`;
+}
+function carterAvatar(size = 'w-14 h-14') {
+  return `<img src="carter.jfif" alt="Detective Carter" class="${size} rounded-full object-cover border-2 border-amber-400 shrink-0 shadow-lg" />`;
+}
+function setSceneBg(path) {
+  const el = document.getElementById('noirBackdrop');
+  if (!el) return;
+  if (path) {
+    el.style.backgroundImage = `linear-gradient(180deg, rgba(8,10,15,0.52) 0%, rgba(10,12,18,0.38) 50%, rgba(8,10,15,0.72) 100%), url('${path}')`;
+    el.style.backgroundSize = 'cover';
+    el.style.backgroundPosition = 'center';
+    el.style.backgroundRepeat = 'no-repeat';
+  } else {
+    el.style.backgroundImage = '';
+  }
+}
+function scrollChatBottom(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollTop = el.scrollHeight;
+}
+
+/* =========================================================================
+   SCENES — ALL 5 CHAPTERS
+   ========================================================================= */
+const Scenes = {
+  /* ---------------- CHAPTER 01 — OPENING PHOTO ---------------- */
+  c1Photo() {
+    setSceneBg('background/detective office background.jfif');
+    document.getElementById('stage').innerHTML = `
+      <div class="w-full max-w-3xl flex flex-col items-center space-y-5 animate-fade-in">
+        <div class="text-xs font-mono-doc tracking-[0.25em] text-amber-400 uppercase">
+          Previously — Case 002: The Inside Man
+        </div>
+        <div class="noir-card w-full rounded-2xl p-4 sm:p-6 flex flex-col items-center space-y-4">
+          <img src="carter secret photo.jfif" alt="Carter Secret Photograph"
+            class="max-h-[62vh] w-auto rounded-lg object-contain shadow-[0_20px_50px_rgba(0,0,0,0.9)] border border-stone-700" />
+          <p class="font-typewriter text-stone-300 text-sm sm:text-base text-center">
+            "You found the inside man. But who is the man behind him?"
+          </p>
+          <button onclick="Game.goTo('c1_phone')" class="btn-noir px-7 py-3 rounded-xl text-xs uppercase">
+            Continue →
+          </button>
+        </div>
+      </div>
+    `;
+  },
+
+  /* ---------------- CHAPTER 01 — PHONE CALL SEQUENCE ---------------- */
+  c1Phone() {
+    setSceneBg('background/detective office background.jfif');
+    document.getElementById('stage').innerHTML = `
+      <div class="flex flex-col items-center justify-center space-y-3 animate-fade-in">
+        <div id="c1PhoneWrap" class="${State.c1.callHandled ? '' : 'vibrating'} select-none"
+          style="position: relative; display: inline-block; height: min(85vh, 780px); width: auto; min-width: 280px;">
+          <img id="c1PhoneImg" src="${State.c1.callHandled ? 'items/sms photo.png' : 'items/phone.png'}"
+            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.src.includes('items/')?this.src.replace('items/','phone/'):this.src.replace('phone/','items/');}"
+            alt="Detective Phone"
+            style="height: 100%; width: auto; display: block;"
+            class="pointer-events-none drop-shadow-[0_25px_45px_rgba(0,0,0,0.9)]" />
+
+          <!-- Invisible Left Hotspot (Decline / Red Circle) -->
+          <button id="c1HsReject" onclick="Scenes.c1HandleCall('rejected')" aria-label="Decline Call"
+            style="position: absolute; left: 37.5%; top: 73.5%; width: 15%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); border-radius: 50%; background: transparent; border: none; cursor: pointer;"></button>
+
+          <!-- Invisible Right Hotspot (Answer / Green Circle) -->
+          <button id="c1HsAccept" onclick="Scenes.c1HandleCall('answered')" aria-label="Answer Call"
+            style="position: absolute; left: 62.5%; top: 73.5%; width: 15%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); border-radius: 50%; background: transparent; border: none; cursor: pointer;"></button>
+
+          <!-- Full-screen tap overlay for sms photo.png -->
+          <button id="c1HsScreen" class="hidden absolute inset-0 w-full h-full cursor-pointer bg-transparent border-0 focus:outline-none"></button>
+        </div>
+
+        <div id="c1PhoneCaption" class="text-xs font-mono-doc text-amber-300/90 bg-black/70 border border-amber-500/30 px-4 py-1.5 rounded-full">
+          ${State.c1.callHandled ? 'Click the photo on the phone to enlarge Adrian Cole.' : 'Incoming Call... Click Decline or Answer on the phone.'}
+        </div>
+
+        <button id="btnC1Fallback" class="hidden btn-secondary px-4 py-1.5 rounded-lg text-xs">
+          Continue
+        </button>
+
+        <button id="btnC1ToProfile" onclick="Game.goTo('c1_profile')" class="${State.c1.callHandled ? '' : 'hidden'} btn-noir px-7 py-2.5 rounded-xl text-xs uppercase mt-1">
+          Open Trainee Record →
+        </button>
+      </div>
+    `;
+
+    if (!State.c1.callHandled) {
+      AudioEngine.play('items/phone call sound.mp3', {
+        loop: true,
+        onError: () => AudioEngine.play('phone/phone call sound.mp3', { loop: true })
+      });
+    } else {
+      const hs = document.getElementById('c1HsScreen');
+      const r = document.getElementById('c1HsReject');
+      const a = document.getElementById('c1HsAccept');
+      if (r) r.classList.add('hidden');
+      if (a) a.classList.add('hidden');
+      if (hs) {
+        hs.classList.remove('hidden');
+        hs.onclick = () => Scenes.openAdrianPortraitModal();
+      }
+    }
+  },
+
+  c1HandleCall(branch) {
+    if (State.c1.callHandled) return;
+    State.c1.callHandled = true;
+    Game.save();
+    AudioEngine.stopAll();
+
+    const wrap = document.getElementById('c1PhoneWrap');
+    const img = document.getElementById('c1PhoneImg');
+    const cap = document.getElementById('c1PhoneCaption');
+    const hs = document.getElementById('c1HsScreen');
+    const fbBtn = document.getElementById('btnC1Fallback');
+    const r = document.getElementById('c1HsReject');
+    const a = document.getElementById('c1HsAccept');
+    if (wrap) wrap.classList.remove('vibrating');
+    if (r) r.classList.add('hidden');
+    if (a) a.classList.add('hidden');
+
+    const setPhoneImg = (file) => {
+      img.dataset.tried = '';
+      img.onerror = function() {
+        if (!this.dataset.tried) {
+          this.dataset.tried = '1';
+          this.src = 'phone/' + file;
+        }
+      };
+      img.src = 'items/' + file;
+    };
+
+    const showPhotoSms = () => {
+      if (State.scene !== 'c1_phone') return;
+      AudioEngine.play('items/sms sound.mp3', { onError: () => AudioEngine.play('phone/sms sound.mp3') });
+      setTimeout(() => {
+        if (State.scene !== 'c1_phone') return;
+        setPhoneImg('sms photo.png');
+        cap.textContent = 'An anonymous photo arrived. Click the photo on the phone to enlarge.';
+        hs.classList.remove('hidden');
+        hs.onclick = () => Scenes.openAdrianPortraitModal();
+        document.getElementById('btnC1ToProfile')?.classList.remove('hidden');
+      }, 200);
+    };
+
+    const showSms2ThenPhoto = () => {
+      if (State.scene !== 'c1_phone') return;
+      AudioEngine.play('items/sms sound.mp3', { onError: () => AudioEngine.play('phone/sms sound.mp3') });
+      setTimeout(() => {
+        if (State.scene !== 'c1_phone') return;
+        setPhoneImg('phone sms 2.png');
+        cap.textContent = 'Click the phone screen to read the next message.';
+        hs.classList.remove('hidden');
+        hs.onclick = () => {
+          hs.onclick = null;
+          hs.classList.add('hidden');
+          showPhotoSms();
+        };
+      }, 200);
+    };
+
+    if (branch === 'answered') {
+      setPhoneImg('phone call.png');
+      cap.textContent = 'Call connected... Listen carefully.';
+
+      const afterCall = () => {
+        if (State.scene !== 'c1_phone') return;
+        fbBtn.classList.add('hidden');
+        setPhoneImg('phone screen.png');
+        cap.textContent = 'Call ended. Click the phone screen to check messages.';
+        hs.classList.remove('hidden');
+        hs.onclick = () => {
+          hs.onclick = null;
+          hs.classList.add('hidden');
+          showSms2ThenPhoto();
+        };
+      };
+
+      fbBtn.onclick = () => { AudioEngine.stopAll(); afterCall(); };
+      AudioEngine.play('items/phone call sound.mp3', {
+        onEnded: afterCall,
+        onError: () => {
+          AudioEngine.play('phone/phone call.mp3', {
+            onEnded: afterCall,
+            onError: () => {
+              cap.textContent = 'Click Continue if audio could not autoplay.';
+              fbBtn.classList.remove('hidden');
+            }
+          });
+        }
+      });
+    } else {
+      setPhoneImg('phone screen.png');
+      cap.textContent = 'Call declined. Click the phone screen to check messages.';
+      hs.classList.remove('hidden');
+      hs.onclick = () => {
+        hs.onclick = null;
+        hs.classList.add('hidden');
+        AudioEngine.play('items/sms sound.mp3', { onError: () => AudioEngine.play('phone/sms sound.mp3') });
+        setTimeout(() => {
+          if (State.scene !== 'c1_phone') return;
+          setPhoneImg('phone sms.png');
+          cap.textContent = 'Click the phone screen to read the next message.';
+          hs.classList.remove('hidden');
+          hs.onclick = () => {
+            hs.onclick = null;
+            hs.classList.add('hidden');
+            showSms2ThenPhoto();
+          };
+        }, 200);
+      };
+    }
+  },
+
+  openAdrianPortraitModal() {
+    UI.openModal(`
+      <div class="noir-card max-w-2xl mx-auto rounded-2xl overflow-hidden border border-amber-500/45 animate-fade-in">
+        <div class="bg-black/85 p-4 flex flex-col items-center">
+          <div class="text-xs font-mono-doc text-amber-400 uppercase tracking-widest mb-3">Attached Photograph — Adrian Cole</div>
+          <img src="Adrian Cole portrait.jpeg" alt="Adrian Cole Portrait"
+            class="max-h-[68vh] w-auto object-contain rounded-lg shadow-[0_0_40px_rgba(0,0,0,0.95)]" />
+        </div>
+        <div class="bg-[#0b0d14] px-6 py-4 flex justify-between items-center border-t border-stone-800">
+          <button onclick="UI.closeModal()" class="btn-secondary px-5 py-2 rounded-xl text-xs uppercase">Close</button>
+          <button onclick="UI.closeModal(); Game.goTo('c1_profile');" class="btn-noir px-7 py-2.5 rounded-xl text-xs uppercase">
+            Open Trainee Record →
+          </button>
+        </div>
+      </div>
+    `);
+  },
+
+  /* ---------------- CHAPTER 01 — TRAINEE PROFILE ---------------- */
+  c1Profile() {
+    setSceneBg('background/detective office background.jfif');
+    document.getElementById('stage').innerHTML = `
+      <div class="noir-card max-w-xl w-full rounded-2xl p-6 sm:p-8 space-y-5 animate-fade-in">
+        <div class="border-b border-amber-500/30 pb-3">
+          <div class="text-xs font-mono-doc text-amber-400 uppercase tracking-widest">Central Police Department</div>
+          <h2 class="text-2xl font-serif-noir font-bold text-stone-100 mt-1">Trainee Record</h2>
+          <p class="text-xs sm:text-sm text-stone-400 mt-1">Enter your name to log your access to Case 003.</p>
+        </div>
+        <div class="space-y-2">
+          <label for="traineeNameInput" class="block text-xs font-mono-doc text-amber-300 uppercase">Detective Trainee Name</label>
+          <input id="traineeNameInput" type="text" placeholder="Enter your name..." value="${State.traineeName || ''}"
+            onkeydown="if(event.key==='Enter') Scenes.saveProfile()"
+            class="w-full bg-slate-950/90 border border-amber-500/40 rounded-xl px-4 py-3 font-mono-doc text-sm text-stone-100 focus:outline-none focus:border-amber-400" />
+        </div>
+        <div class="flex justify-end">
+          <button onclick="Scenes.saveProfile()" class="btn-noir px-7 py-3 rounded-xl text-xs uppercase">
+            Access Hotel Database →
+          </button>
+        </div>
+      </div>
+    `;
+  },
+
+  /* ---------------- CHAPTER 01 — HOTEL (ON-MONITOR) ---------------- */
+  c1Hotel() {
+    setSceneBg(null);
+    const found = State.c1.hotelSearched;
+    const guests = ['Marcus Hill', 'Elena Rostova', 'Adrian Cole', 'David Chen', 'Sarah Jenkins'];
+    document.getElementById('stage').innerHTML = `
+      <div class="monitor-stage animate-fade-in">
+        <img src="background/computer screen background.jfif" alt="Computer Monitor" class="monitor-bg-img" />
+        <div class="monitor-viewport space-y-4">
+          <div class="flex items-center justify-between border-b-2 border-slate-400/70 pb-2">
+            <div>
+              <div class="text-[11px] font-mono-doc font-bold text-blue-800 uppercase tracking-widest">NIGHT STAR HOTEL — GUEST DATABASE</div>
+              <h2 class="text-lg sm:text-xl font-serif-noir font-bold text-slate-900">Search Guest Archive</h2>
+            </div>
+            <span class="text-[11px] font-mono-doc font-bold text-emerald-700">ONLINE</span>
+          </div>
+          <p class="text-xs font-mono-doc text-slate-700">Type or select <strong class="text-slate-950">Adrian Cole</strong> to inspect his record.</p>
+          <div class="flex flex-wrap gap-2">
+            <input id="hotelSearchInput" type="text" placeholder="Search guest name..." value="${found ? 'Adrian Cole' : ''}"
+              onkeydown="if(event.key==='Enter') Scenes.openHotelGuest(this.value.trim())"
+              class="flex-1 min-w-[180px] bg-white border-2 border-slate-400 rounded-lg px-3 py-2 font-mono-doc text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-blue-700" />
+            <button onclick="Scenes.openHotelGuest(document.getElementById('hotelSearchInput').value.trim())" class="bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold px-5 py-2 rounded-lg text-xs uppercase">Search</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            ${guests.map(g => `<button onclick="Scenes.openHotelGuest('${g}')" class="text-left px-3 py-2 rounded-lg bg-slate-100 border border-slate-400 hover:bg-blue-50 hover:border-blue-700 font-mono-doc text-xs text-slate-900">▸ ${g}</button>`).join('')}
+          </div>
+          ${found ? `
+            <div class="bg-amber-50 border-2 border-amber-700/50 rounded-xl p-4 space-y-2 animate-fade-in">
+              <div class="flex items-center justify-between border-b border-amber-900/20 pb-1.5">
+                <span class="text-xs font-mono-doc font-bold text-red-900 tracking-widest">GUEST RECORD — FOUND</span>
+                <span class="text-[10px] font-mono-doc text-slate-600">NIGHT STAR HOTEL · GUEST ARCHIVE</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 font-mono-doc text-xs text-slate-900">
+                <div><strong>Name:</strong> Adrian Cole</div>
+                <div><strong>Age:</strong> 46</div>
+                <div><strong>Profession:</strong> Private security consultant</div>
+                <div><strong>Room:</strong> 307</div>
+                <div><strong>Check-in:</strong> 8:15 PM</div>
+                <div><strong>Check-out:</strong> 11:47 PM</div>
+                <div><strong>Status:</strong> Checked out</div>
+              </div>
+            </div>
+            <div class="flex justify-end pb-2">
+              <button onclick="Game.goTo('c1_carter')" class="bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold px-6 py-2.5 rounded-xl text-xs uppercase">Return to Detective Carter →</button>
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  },
+  saveProfile() {
+    const val = (document.getElementById('traineeNameInput')?.value || '').trim();
+    if (!val) { UI.toast('PROFILE', 'Please enter your name to continue.', true); return; }
+    State.traineeName = val;
+    Game.save();
+    Game.goTo('c1_hotel');
+  },
+  openHotelGuest(name) {
+    if (name !== 'Adrian Cole') { UI.toast('ARCHIVE NOTE', `${name} has no connection to the Night Star Hotel incident.`); return; }
+    State.c1.hotelSearched = true;
+    Game.addEvidence('hotel_adrian', 'Night Star Hotel Record', 'Adrian Cole (46, Private security consultant) stayed in Room 307; checked out at 11:47 PM.');
+    Game.addTimeline('11:47 PM', 'Adrian Cole checked out of Night Star Hotel (Room 307).');
+    Game.save();
+    Scenes.c1Hotel();
+  },
+
+  /* ---------------- CHAPTER 01 — CARTER CHAT ---------------- */
+  c1Carter() {
+    setSceneBg('background/detective office background.jfif');
+    const step = State.c1.carterStep || 0;
+    const hist = State.c1.carterHistory || [];
+    const renderMsg = (m, idx) => {
+      const isC = m.from === 'carter';
+      return `
+        <div class="flex items-start gap-3 ${isC ? '' : 'flex-row-reverse'}">
+          ${isC ? carterAvatar('w-11 h-11') : avatarSvg(Game.trainee().slice(0,2).toUpperCase(), '#38bdf8', 'w-11 h-11')}
+          <div class="max-w-[82%] rounded-2xl px-4 py-2.5 font-mono-doc text-xs sm:text-sm ${isC ? 'bg-slate-900/95 border border-amber-500/45 text-amber-100' : 'bg-sky-950/90 border border-sky-500/45 text-sky-100'}">
+            <div class="text-[10px] uppercase tracking-wider opacity-80 mb-0.5">${isC ? 'Detective Carter' : Game.trainee()}</div>
+            <div id="c1ChatMsg_${idx}">${m.text}</div>
+          </div>
+        </div>
+      `;
+    };
+    let buttons = '';
+    if (step === 0) buttons = `
+      <button onclick="Scenes.c1CarterReply(1)" class="btn-secondary text-left px-4 py-3 rounded-xl text-sm">1. I checked the hotel records.</button>
+      <button onclick="Scenes.c1CarterReply(2)" class="btn-secondary text-left px-4 py-3 rounded-xl text-sm">2. I found something about Adrian Cole.</button>
+      <button onclick="Scenes.c1CarterReply(3)" class="btn-secondary text-left px-4 py-3 rounded-xl text-sm">3. I don't have anything yet.</button>
+    `;
+    else if (step === 1) buttons = `<button onclick="Scenes.c1CarterReply(2)" class="btn-secondary text-left px-4 py-3 rounded-xl text-sm">2. I found something about Adrian Cole.</button>`;
+    else if (step === 3) buttons = `
+      <button onclick="Scenes.c1CarterReply(1)" class="btn-secondary text-left px-4 py-3 rounded-xl text-sm">1. I checked the hotel records.</button>
+      <button onclick="Scenes.c1CarterReply(2)" class="btn-secondary text-left px-4 py-3 rounded-xl text-sm">2. I found something about Adrian Cole.</button>
+    `;
+    else if (step === 2) buttons = `<button onclick="Scenes.c1CarterReply(4)" class="btn-noir text-left px-4 py-3 rounded-xl text-sm">He was staying at the Night Star Hotel the night you met him.</button>`;
+
+    document.getElementById('stage').innerHTML = `
+      <div class="noir-card max-w-3xl w-full rounded-2xl p-6 sm:p-8 space-y-5 animate-fade-in">
+        <div class="flex items-start gap-4 border-b border-amber-500/25 pb-4">
+          ${carterAvatar('w-14 h-14')}
+          <div class="font-typewriter text-stone-100">
+            <div class="text-xs font-mono-doc text-amber-400 uppercase tracking-widest">Detective Carter</div>
+            <p id="c1CarterLead" onclick="Typewriter.skip()" class="mt-1 cursor-pointer text-base sm:text-lg"></p>
+          </div>
+        </div>
+        <div id="c1ChatScroll" class="space-y-3 max-h-[290px] overflow-y-auto pr-1">${hist.map(renderMsg).join('')}</div>
+        ${step !== 5 ? `<div class="grid grid-cols-1 gap-2.5">${buttons}</div>` : `
+          <div class="flex justify-end"><button onclick="Game.goTo('c1_grammar')" class="btn-noir px-7 py-3 rounded-xl text-xs uppercase">Continue to Case Notes Exercise →</button></div>
+        `}
+      </div>
+    `;
+    const leadEl = document.getElementById('c1CarterLead');
+    if (!hist.length) Typewriter.run(leadEl, `"Did you find anything interesting, ${Game.trainee()}?"`);
+    else {
+      leadEl.textContent = `"Did you find anything interesting, ${Game.trainee()}?"`;
+      const last = hist.length - 1;
+      if (hist[last].from === 'carter') Typewriter.run(document.getElementById(`c1ChatMsg_${last}`), hist[last].text);
+    }
+    scrollChatBottom('c1ChatScroll');
+  },
+  c1CarterReply(n) {
+    const h = State.c1.carterHistory || [];
+    if (n === 1) { h.push({from:'trainee',text:'I checked the hotel records.'},{from:'carter',text:'What did you find?'}); State.c1.carterStep=1; }
+    else if (n === 2) { h.push({from:'trainee',text:'I found something about Adrian Cole.'},{from:'carter',text:'Adrian Cole? Where did you hear that name?'}); State.c1.carterStep=2; }
+    else if (n === 3) { h.push({from:'trainee',text:"I don't have anything yet."},{from:'carter',text:"All right, I'll wait for news."}); State.c1.carterStep=3; }
+    else if (n === 4) { h.push({from:'trainee',text:'He was staying at the Night Star Hotel the night you met him.'},{from:'carter',text:"I see. Some things are better left alone for now. Trust me. I'll explain when I can."}); State.c1.carterStep=5; }
+    State.c1.carterHistory = h;
+    Game.save();
+    Scenes.c1Carter();
+  },
+
+  c1Grammar() {
+    Scenes.renderGrammarCheck({
+      heading: 'Grammar: Gerund or Infinitive?',
+      sub: 'Complete each sentence from your investigation notes.',
+      items: [
+        { pre: '1. Carter refused ', post: ' (explain) the meeting.', ans: ['to explain'] },
+        { pre: '2. Adrian avoided ', post: ' (answer) personal questions.', ans: ['answering'] },
+        { pre: '3. The caller wanted ', post: ' (warn) the trainee.', ans: ['to warn'] },
+        { pre: '4. The detective made him ', post: ' (leave) the room.', ans: ['leave'] },
+        { pre: '5. The trainee decided ', post: ' (investigate) the hotel records.', ans: ['to investigate'] }
+      ],
+      storageKey: 'c1_g',
+      onPass: () => {
+        State.c1.grammarDone = true;
+        Game.save();
+        UI.openModal(`
+          <div class="paper-sheet max-w-lg mx-auto rounded-xl p-6 space-y-4">
+            <div class="text-xs font-mono-doc font-bold text-red-900 uppercase tracking-widest">Slip Found Inside Notebook</div>
+            <p class="font-typewriter text-lg text-stone-900">"Someone is trying to keep you away from the truth. But why?"</p>
+            <div class="flex justify-end"><button onclick="UI.closeModal(); Game.goTo('c2_office');" class="bg-[#211b15] text-amber-100 px-6 py-2.5 rounded-lg text-xs font-bold uppercase">Start Chapter 02 →</button></div>
+          </div>
+        `);
+      }
+    });
+  },
+
+  /* ---------------- CHAPTER 02 ---------------- */
+  c2Office() {
+    const step = State.c2.officeStep || 0;
+    if (step === 1) {
+      setSceneBg(null);
+      document.getElementById('stage').innerHTML = `
+        <div class="monitor-stage animate-fade-in">
+          <img src="background/computer screen background.jfif" alt="Computer Monitor" class="monitor-bg-img" />
+          <div class="monitor-viewport space-y-4">
+            <div class="flex justify-between items-center border-b-2 border-slate-400/70 pb-2">
+              <span class="text-xs font-mono-doc font-bold text-blue-900 uppercase tracking-widest">POLICE DATABASE — ACCESS LOG</span>
+              <span class="text-[11px] font-mono-doc font-bold text-emerald-700">TERMINAL ACTIVE</span>
+            </div>
+            <div class="overflow-x-auto border border-slate-400 rounded-lg bg-white">
+              <table class="w-full text-left font-mono-doc text-xs sm:text-sm text-slate-900">
+                <thead class="bg-slate-200 text-slate-700 border-b border-slate-400"><tr><th class="p-3">User</th><th class="p-3">File</th><th class="p-3">Time</th><th class="p-3">Status</th></tr></thead>
+                <tbody class="divide-y divide-slate-300">
+                  <tr><td class="p-3 font-bold">D. Carter</td><td class="p-3">Case 002 Archive</td><td class="p-3">11:52 PM</td><td class="p-3 text-emerald-700 font-bold">Accessed</td></tr>
+                  <tr><td class="p-3 font-bold">D. Carter</td><td class="p-3">Evidence Report</td><td class="p-3">11:58 PM</td><td class="p-3 text-emerald-700 font-bold">Downloaded</td></tr>
+                  <tr><td class="p-3 font-bold text-red-700">Unknown</td><td class="p-3">Security Records</td><td class="p-3">12:06 AM</td><td class="p-3 text-red-700 font-bold">Failed</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flex justify-end pt-2">
+              <button onclick="Game.addEvidence('access_log','Police Access Log','D. Carter credentials logged at 11:52 PM & 11:58 PM; Unknown failed at 12:06 AM.'); State.c2.officeStep=2; Game.save(); Scenes.c2Office();" class="bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold px-6 py-2.5 rounded-xl text-xs uppercase">Close Terminal</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+    setSceneBg('background/detective office background.jfif');
+    document.getElementById('stage').innerHTML = `
+      <div class="noir-card max-w-4xl w-full rounded-2xl p-6 sm:p-8 space-y-5 animate-fade-in">
+        <div class="flex items-start gap-4">
+          ${carterAvatar('w-14 h-14')}
+          <div class="font-typewriter text-sm sm:text-base text-stone-100">
+            <div class="text-xs font-mono-doc text-amber-400 uppercase">Detective Carter</div>
+            <p id="c2LeadText" onclick="Typewriter.skip()" class="mt-1 cursor-pointer"></p>
+          </div>
+        </div>
+        ${step === 0 ? `<div class="flex justify-end"><button onclick="State.c2.officeStep=1; Game.save(); Scenes.c2Office();" class="btn-noir px-7 py-3 rounded-xl text-xs uppercase">Open Police Database — Access Log →</button></div>`
+        : step === 2 ? `<div class="flex justify-end"><button onclick="State.c2.officeStep=3; Game.save(); Scenes.c2Office();" class="btn-secondary px-6 py-3 rounded-xl text-sm">"Why didn't you tell me about this before?"</button></div>`
+        : `<div class="bg-black/45 border border-amber-500/30 rounded-xl p-4 font-mono-doc text-xs sm:text-sm space-y-2">
+            <div class="text-sky-300"><strong>${Game.trainee()}:</strong> "Why didn't you tell me about this before?"</div>
+            <div class="text-amber-200"><strong class="text-amber-400">Carter:</strong> <span id="c2CarterReply"></span></div>
+          </div>
+          <div class="flex justify-end"><button onclick="Game.goTo('c2_pack')" class="btn-noir px-7 py-3 rounded-xl text-xs uppercase">Inspect Archive Evidence Pack →</button></div>`}
+      </div>
+    `;
+    const lead = `"We have a problem, ${Game.trainee()}. A confidential file connected to the Mark Evans investigation has disappeared. Someone accessed it last night using my credentials."`;
+    const el = document.getElementById('c2LeadText');
+    if (step === 0) Typewriter.run(el, lead); else el.textContent = lead;
+    if (step === 3) Typewriter.run(document.getElementById('c2CarterReply'), `"Because I didn't want you involved until I knew what was happening."`);
+  },
+
+  c2Pack() {
+    setSceneBg('background/table background.jfif');
+    const opened = State.c2.boxOpened;
+    if (!opened) {
+      document.getElementById('stage').innerHTML = `
+        <div class="flex flex-col items-center justify-center space-y-4 w-full animate-fade-in">
+          <div class="noir-card px-5 py-2 rounded-full text-xs font-mono-doc text-amber-300 uppercase tracking-widest">
+            Unlogged Archive Pack — Click the box to open
+          </div>
+          <button onclick="State.c2.boxOpened=true; Game.save(); Scenes.c2Pack();" class="group focus:outline-none">
+            <img src="evidence box.png" alt="Evidence Box"
+              class="max-h-[72vh] w-auto object-contain drop-shadow-[0_25px_45px_rgba(0,0,0,0.9)] group-hover:scale-[1.03] transition-transform duration-300" />
+          </button>
+        </div>
+      `;
+      return;
+    }
+    const items = [
+      { img: 'phone ev.png', title: 'Old Phone (Black Case)', clickable: true },
+      { img: 'key.png', title: 'Storage Locker Key', clickable: false },
+      { img: 'receipt.png', title: 'Small Cafe Receipt', clickable: false },
+      { img: 'note.png', title: 'Handwritten Note', clickable: false }
+    ];
+    document.getElementById('stage').innerHTML = `
+      <div class="w-full max-w-5xl flex flex-col items-center space-y-5 animate-fade-in">
+        <div class="noir-card px-6 py-3 rounded-xl text-center">
+          <div class="text-xs font-mono-doc text-red-400 uppercase tracking-widest">UNIDENTIFIED DEVICE — EVIDENCE</div>
+          <p class="text-sm text-stone-200 mt-1">Select the <strong class="text-amber-300">recovered phone</strong> to unlock it.</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 w-full">
+          ${items.map(it => it.clickable ? `
+            <button onclick="State.c2.packInspected=true; Game.addEvidence('black_phone','Unidentified Device Pack','Black-case phone, locker key, cafe receipt, and passcode note.'); Game.save(); Game.goTo('c2_lock');"
+              class="noir-card rounded-2xl p-4 flex flex-col items-center gap-3 border-2 border-amber-400 hover:scale-105 hover:shadow-[0_0_25px_rgba(242,197,124,0.5)] transition cursor-pointer">
+              <img src="${it.img}" alt="${it.title}" class="h-44 w-auto object-contain" />
+              <div class="font-typewriter text-xs text-amber-300 font-bold text-center">${it.title}<br><span class="text-[10px] uppercase">(Click to Check)</span></div>
+            </button>
+          ` : `
+            <div class="noir-card rounded-2xl p-4 flex flex-col items-center gap-3 opacity-80 cursor-default">
+              <img src="${it.img}" alt="${it.title}" class="h-44 w-auto object-contain" />
+              <div class="font-typewriter text-xs text-stone-400 text-center">${it.title}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  },
+
+  c2Lock() {
+    setSceneBg('background/table background.jfif');
+    const pinKeys = [
+      { k: '1', x: 38.5, y: 45.8 }, { k: '2', x: 50.0, y: 45.8 }, { k: '3', x: 61.5, y: 45.8 },
+      { k: '4', x: 38.5, y: 54.8 }, { k: '5', x: 50.0, y: 54.8 }, { k: '6', x: 61.5, y: 54.8 },
+      { k: '7', x: 38.5, y: 63.8 }, { k: '8', x: 50.0, y: 63.8 }, { k: '9', x: 61.5, y: 63.8 },
+      { k: '0', x: 50.0, y: 72.8 }
+    ];
+    Scenes._pinValue = '';
+    document.getElementById('stage').innerHTML = `
+      <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center animate-fade-in">
+        <div class="lg:col-span-6 noir-card rounded-2xl p-6 space-y-4">
+          <div class="border-b border-amber-500/30 pb-3">
+            <div class="text-xs font-mono-doc text-amber-400 uppercase tracking-widest">Chapter 02 — Passcode Puzzle</div>
+            <h2 class="text-xl font-serif-noir font-bold text-stone-100">Unlock the Evidence Phone</h2>
+            <p class="text-xs text-stone-400 mt-1">Four answers. Four numbers. Choose carefully — the order matters.</p>
+          </div>
+          <div class="space-y-2.5 text-xs sm:text-sm font-mono-doc text-stone-200">
+            <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">1. I enjoy ___ old case files.<br><span class="text-amber-300">1 — to read · 2 — reading · 3 — read</span></div>
+            <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">2. The officer made him ___ outside.<br><span class="text-amber-300">1 — wait · 2 — to wait · 3 — waiting</span></div>
+            <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">3. Carter decided ___ the evidence.<br><span class="text-amber-300">1 — checking · 2 — check · 3 — to check</span></div>
+            <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">4. You should ___ the phone.<br><span class="text-amber-300">1 — to examine · 2 — examining · 3 — examine</span></div>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="UI.askShowAnswers(()=>{Scenes._pinValue='2133'; Scenes.updatePinDots(); setTimeout(()=>Scenes.checkPinAuto(),350);})" class="btn-secondary px-4 py-2 rounded-xl text-xs uppercase">Show Answers</button>
+          </div>
+        </div>
+        <div class="lg:col-span-6 flex flex-col items-center justify-center">
+          <div id="pinPhoneWrap" style="position:relative; display:inline-block; height:min(82vh, 720px); width:auto;">
+            <img src="pin ev.png" alt="Locked Phone" style="height:100%; width:auto; display:block;" class="pointer-events-none drop-shadow-[0_25px_45px_rgba(0,0,0,0.9)]" />
+            <!-- 4 PIN Dots / Digits overlay -->
+            <div id="pinDotsDisplay" style="position:absolute; left:50%; top:35.8%; transform:translate(-50%,-50%); width:28%; display:flex; justify-content:space-between; align-items:center; pointer-events:none; font-family:'Courier Prime',monospace; font-size:clamp(16px,2.4vh,26px); font-weight:bold; color:#f8fafc;">
+              <span>○</span><span>○</span><span>○</span><span>○</span>
+            </div>
+            <!-- Red Circle Digit Hotspots -->
+            ${pinKeys.map(p => `<button onclick="Scenes.pinPress('${p.k}')" aria-label="Digit ${p.k}" style="position:absolute; left:${p.x}%; top:${p.y}%; width:9.2%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; background:transparent; border:none; cursor:pointer;"></button>`).join('')}
+            <!-- Green Cancel Hotspot (Clear all) -->
+            <button onclick="Scenes.pinPress('C')" aria-label="Cancel" style="position:absolute; left:61.5%; top:72.8%; width:9.2%; height:5.2%; transform:translate(-50%,-50%); background:transparent; border:none; cursor:pointer;"></button>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+  updatePinDots() {
+    const el = document.getElementById('pinDotsDisplay');
+    if (!el) return;
+    const v = Scenes._pinValue || '';
+    el.innerHTML = [0,1,2,3].map(i => v[i] ? `<span class="text-amber-300">${v[i]}</span>` : `<span>○</span>`).join('');
+  },
+  pinPress(k) {
+    if (k === 'C') { Scenes._pinValue = ''; Scenes.updatePinDots(); return; }
+    if ((Scenes._pinValue || '').length >= 4) return;
+    Scenes._pinValue = (Scenes._pinValue || '') + k;
+    Scenes.updatePinDots();
+    if (Scenes._pinValue.length === 4) {
+      setTimeout(() => Scenes.checkPinAuto(), 220);
+    }
+  },
+  checkPinAuto() {
+    if (Scenes._pinValue === '2133') {
+      State.c2.unlocked = true;
+      Game.save();
+      Game.goTo('c2_phone');
+    } else {
+      const dots = document.getElementById('pinDotsDisplay');
+      if (dots) {
+        dots.classList.remove('pin-shake');
+        void dots.offsetWidth;
+        dots.classList.add('pin-shake');
+      }
+      setTimeout(() => { Scenes._pinValue = ''; Scenes.updatePinDots(); }, 450);
+    }
+  },
+
+  c2Phone() {
+    setSceneBg('background/table background.jfif');
+    document.getElementById('stage').innerHTML = `
+      <div class="flex flex-col items-center justify-center space-y-3 animate-fade-in">
+        <div id="ev2Wrap" style="position:relative; display:inline-block; height:min(85vh, 760px); width:auto;">
+          <img id="ev2Img" src="phone ev 2.png" alt="Call History" style="height:100%; width:auto; display:block;" class="pointer-events-none drop-shadow-[0_25px_45px_rgba(0,0,0,0.9)]" />
+          <!-- Invisible hotspot over Adrian Cole row (green box in phone ev 2 example) -->
+          <button id="ev2AdrianBtn" onclick="Scenes.openAdrianCallDetail()" aria-label="Adrian Cole Call Info"
+            style="position:absolute; left:29.5%; top:48.5%; width:41.5%; height:6.6%; background:transparent; border:none; cursor:pointer;"></button>
+        </div>
+        <div id="ev2Caption" class="text-xs font-mono-doc text-amber-300 bg-black/75 border border-amber-500/30 px-4 py-1.5 rounded-full">
+          Click on <strong class="text-white">Adrian Cole</strong> in Call History to inspect the call duration.
+        </div>
+        <button id="ev2ContinueBtn" onclick="Game.goTo('c2_carter')" class="hidden btn-noir px-7 py-2.5 rounded-xl text-xs uppercase">
+          Continue →
+        </button>
+      </div>
+    `;
+  },
+  openAdrianCallDetail() {
+    const img = document.getElementById('ev2Img');
+    if (img) img.src = 'call info.png';
+    document.getElementById('ev2AdrianBtn')?.classList.add('hidden');
+    const cap = document.getElementById('ev2Caption');
+    if (cap) cap.textContent = 'Adrian Cole (+1 (555) 012 4211) saved to Detective\'s Notebook.';
+    document.getElementById('ev2ContinueBtn')?.classList.remove('hidden');
+    Game.addEvidence('adrian_call', 'Call Log — Adrian Cole', 'Phone: +1 (555) 012 4211. Last call: 12 December at 9:21 PM (Duration: 4 minutes 32 seconds).');
+    Game.setSuspectNotes('Adrian Cole', ['Private security consultant. Stayed at Night Star Hotel (Room 307).', 'Phone number: +1 (555) 012 4211.']);
+    UI.toast('NOTEBOOK UPDATED', 'Adrian Cole\'s phone number +1 (555) 012 4211 added to Detective\'s Notebook.');
+  },
+
+  c2Carter() {
+    setSceneBg('background/detective office background.jfif');
+    const step = State.c2.carterStep || 0;
+    const hist = State.c2.carterHistory || [];
+    const renderMsg = (m, idx) => {
+      const isC = m.from === 'carter';
+      return `<div class="flex items-start gap-3 ${isC ? '' : 'flex-row-reverse'}">
+        ${isC ? carterAvatar('w-11 h-11') : avatarSvg(Game.trainee().slice(0,2).toUpperCase(), '#38bdf8', 'w-11 h-11')}
+        <div class="max-w-[82%] rounded-2xl px-4 py-2.5 font-mono-doc text-xs sm:text-sm ${isC ? 'bg-slate-900/95 border border-amber-500/45 text-amber-100' : 'bg-sky-950/90 border border-sky-500/45 text-sky-100'}">
+          <div class="text-[10px] uppercase tracking-wider opacity-80 mb-0.5">${isC ? 'Detective Carter' : Game.trainee()}</div>
+          <div id="c2ChatMsg_${idx}">${m.text}</div>
+        </div>
+      </div>`;
+    };
+    let buttons = '';
+    if (step === 0) buttons = `
+      <button onclick="Scenes.c2CarterReply(1)" class="btn-secondary text-left px-4 py-3 rounded-xl text-sm">1. I found a phone and checked the call history.</button>
+      <button onclick="Scenes.c2CarterReply(2)" class="btn-secondary text-left px-4 py-3 rounded-xl text-sm">2. I found Adrian Cole's number.</button>
+      <button onclick="Scenes.c2CarterReply(3)" class="btn-secondary text-left px-4 py-3 rounded-xl text-sm">3. I'm still investigating.</button>
+    `;
+    else if (step === 1) buttons = `<button onclick="Scenes.c2CarterReply(2)" class="btn-secondary text-left px-4 py-3 rounded-xl text-sm">2. I found Adrian Cole's number.</button>`;
+    else if (step === 3) buttons = `
+      <button onclick="Scenes.c2CarterReply(1)" class="btn-secondary text-left px-4 py-3 rounded-xl text-sm">1. I found a phone and checked the call history.</button>
+      <button onclick="Scenes.c2CarterReply(2)" class="btn-secondary text-left px-4 py-3 rounded-xl text-sm">2. I found Adrian Cole's number.</button>
+    `;
+    else if (step === 2) buttons = `<button onclick="Scenes.c2CarterReply(4)" class="btn-noir text-left px-4 py-3 rounded-xl text-sm">Why? What are you hiding?</button>`;
+
+    document.getElementById('stage').innerHTML = `
+      <div class="noir-card max-w-3xl w-full rounded-2xl p-6 sm:p-8 space-y-5 animate-fade-in">
+        <div class="flex items-start gap-4 border-b border-amber-500/25 pb-4">
+          ${carterAvatar('w-14 h-14')}
+          <div class="font-typewriter text-stone-100">
+            <div class="text-xs font-mono-doc text-amber-400 uppercase">Incoming Text — Detective Carter</div>
+            <p id="c2ChatLead" onclick="Typewriter.skip()" class="mt-1 cursor-pointer"></p>
+          </div>
+        </div>
+        <div id="c2ChatScroll" class="space-y-3 max-h-[290px] overflow-y-auto pr-1">${hist.map(renderMsg).join('')}</div>
+        ${step !== 5 ? `<div class="grid grid-cols-1 gap-2.5">${buttons}</div>` : `<div class="flex justify-end"><button onclick="Game.goTo('c2_grammar')" class="btn-noir px-7 py-3 rounded-xl text-xs uppercase">Continue →</button></div>`}
+      </div>
+    `;
+    const leadEl = document.getElementById('c2ChatLead');
+    if (!hist.length) Typewriter.run(leadEl, '"Have you found anything?"');
+    else {
+      leadEl.textContent = '"Have you found anything?"';
+      const last = hist.length - 1;
+      if (hist[last].from === 'carter') Typewriter.run(document.getElementById(`c2ChatMsg_${last}`), hist[last].text);
+    }
+    scrollChatBottom('c2ChatScroll');
+  },
+  c2CarterReply(n) {
+    const h = State.c2.carterHistory || [];
+    if (n === 1) { h.push({from:'trainee',text:'I found a phone and checked the call history.'},{from:'carter',text:'Have you found anything specific?'}); State.c2.carterStep=1; }
+    else if (n === 2) { h.push({from:'trainee',text:"I found Adrian Cole's number."},{from:'carter',text:"Adrian Cole? Listen carefully. Don't contact him yet. I need to explain something first."}); State.c2.carterStep=2; }
+    else if (n === 3) { h.push({from:'trainee',text:"I'm still investigating."},{from:'carter',text:'All right, let me know if you find out anything.'}); State.c2.carterStep=3; }
+    else if (n === 4) { h.push({from:'trainee',text:'Why? What are you hiding?'},{from:'carter',text:"I'm trying to protect this investigation. That's all I can tell you right now."}); State.c2.carterStep=5; }
+    State.c2.carterHistory = h; Game.save(); Scenes.c2Carter();
+  },
+
+  c2Grammar() {
+    const items = [
+      { q: '1. The detective let me ___ the phone.', opts: ['check', 'to check', 'checking'], ans: 'check' },
+      { q: '2. Carter made me ___ the report again.', opts: ['read', 'to read', 'reading'], ans: 'read' },
+      { q: '3. We must ___ the caller.', opts: ['find', 'to find', 'finding'], ans: 'find' },
+      { q: '4. I heard someone ___ the door.', opts: ['open', 'to open', 'opening'], ans: 'open' },
+      { q: '5. The officer helped me ___ the evidence.', opts: ['examine', 'examining', 'to examining'], ans: 'examine' }
+    ];
+    Scenes._c2GSelected = {};
+    Scenes._c2GItems = items;
+    document.getElementById('stage').innerHTML = `
+      <div class="noir-card max-w-3xl w-full rounded-2xl p-6 sm:p-8 space-y-5 animate-fade-in">
+        <div class="border-b border-amber-500/30 pb-3">
+          <div class="text-xs font-mono-doc text-amber-400 uppercase tracking-widest">Inter-Chapter Grammar</div>
+          <h2 class="text-2xl font-serif-noir font-bold text-stone-100">Grammar: Bare Infinitive</h2>
+        </div>
+        <div class="space-y-3">
+          ${items.map((it, idx) => `<div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 space-y-2"><div class="text-sm font-medium text-stone-100">${it.q}</div><div class="flex flex-wrap gap-2">${it.opts.map(o => `<button id="c2g_${idx}_${o.replace(/\s+/g,'_')}" onclick="Scenes.pickC2G(${idx},'${o}')" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-mono-doc">${o}</button>`).join('')}</div></div>`).join('')}
+        </div>
+        <div id="c2GFb" class="text-xs sm:text-sm font-mono-doc min-h-[20px]"></div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button onclick="UI.askShowAnswers(()=>Scenes.revealC2G())" class="btn-secondary px-4 py-2.5 rounded-xl text-xs uppercase">Show Answers</button>
+          <button onclick="Scenes.c2Grammar()" class="btn-secondary px-4 py-2.5 rounded-xl text-xs uppercase">Retry</button>
+          <button onclick="Scenes.checkC2G()" class="btn-noir px-7 py-2.5 rounded-xl text-xs uppercase">Check Answers</button>
+        </div>
+      </div>
+    `;
+  },
+  pickC2G(idx, val) {
+    Scenes._c2GSelected[idx] = val;
+    Scenes._c2GItems[idx].opts.forEach(o => {
+      const el = document.getElementById(`c2g_${idx}_${o.replace(/\s+/g,'_')}`);
+      if (el) el.className = o === val ? 'bg-amber-500 text-black font-bold px-3 py-1.5 rounded-lg text-xs font-mono-doc' : 'btn-secondary px-3 py-1.5 rounded-lg text-xs font-mono-doc';
+    });
+  },
+  revealC2G() { Scenes._c2GItems.forEach((it, idx) => Scenes.pickC2G(idx, it.ans)); },
+  checkC2G() {
+    const wrong = [];
+    Scenes._c2GItems.forEach((it, idx) => { if (Scenes._c2GSelected[idx] !== it.ans) wrong.push(idx + 1); });
+    const fb = document.getElementById('c2GFb');
+    if (!wrong.length) { fb.innerHTML = '<span class="text-emerald-400 font-bold">✓ All answers correct!</span>'; State.c2.grammarDone=true; Game.save(); setTimeout(()=>Game.goTo('c3_caller'), 600); }
+    else fb.innerHTML = `<span class="text-red-400">✗ Check item(s): ${wrong.join(', ')}.</span>`;
+  },
+
+  /* ---------------- CHAPTER 03 ---------------- */
+  c3Caller() {
+    setSceneBg('background/investigation board background.jfif');
+    const exchanges = [
+      { trainee: 'Who is this? Why did you call me?', caller: "Someone who knows what really happened inside the police department." },
+      { trainee: 'What do you know about Adrian Cole and Carter?', caller: "Carter isn't the only one with secrets. Look closer at the records." },
+      { trainee: 'Tell me your name.', caller: "Find it yourself. The department tried to erase me." }
+    ];
+    const idx = State.c3.qIndex || 0;
+    const shown = exchanges.slice(0, idx);
+    const done = idx >= exchanges.length;
+    document.getElementById('stage').innerHTML = `
+      <div class="noir-card max-w-2xl w-full rounded-2xl p-6 sm:p-8 space-y-5 animate-fade-in">
+        <div class="border-b border-red-500/35 pb-3">
+          <div class="text-xs font-mono-doc text-red-400 uppercase tracking-widest animate-pulse">Encrypted Call — Unknown Caller</div>
+          <h2 class="text-xl font-serif-noir font-bold text-stone-100 mt-1">Trace the Caller's Clues</h2>
+        </div>
+        <div id="c3ChatScroll" class="space-y-2.5 max-h-[340px] min-h-[260px] overflow-y-auto pr-1 font-mono-doc text-xs">
+          ${shown.map((ex, i) => `
+            <div class="flex justify-end"><div class="bg-sky-900/70 border border-sky-500/40 text-sky-100 rounded-2xl px-3 py-2 max-w-[85%]">${ex.trainee}</div></div>
+            <div class="flex justify-start"><div class="bg-red-950/70 border border-red-500/40 text-red-100 rounded-2xl px-3 py-2 max-w-[85%]" id="c3CallerMsg_${i}">${ex.caller}</div></div>
+          `).join('')}
+          ${done ? `<div class="bg-amber-950/60 border border-amber-500/50 rounded-2xl p-3 text-amber-100">"You want to know who I am? Look through the old police records. Maybe you'll find my name there."</div>` : ''}
+        </div>
+        ${!done ? `<button onclick="State.c3.qIndex++; Game.save(); Scenes.c3Caller();" class="btn-secondary w-full text-left px-4 py-2.5 rounded-xl text-xs">▸ "${exchanges[idx].trainee}"</button>`
+        : `<button onclick="State.c3.archiveUnlocked=true; Game.save(); Game.goTo('c3_archive');" class="btn-noir w-full py-2.5 rounded-xl text-xs uppercase">Search Police Archive →</button>`}
+      </div>
+    `;
+    if (shown.length && !done) Typewriter.run(document.getElementById(`c3CallerMsg_${shown.length-1}`), shown[shown.length-1].caller);
+    scrollChatBottom('c3ChatScroll');
+  },
+
+  _archiveProfiles: [
+    { name: 'Victor Hayes', years: '2001–2023', dept: 'Central Police Department', role: 'Former Detective', status: 'Terminated' },
+    { name: 'Arthur Pendelton', years: '1994–2016', dept: 'Harbor Precinct', role: 'Sergeant', status: 'Retired' },
+    { name: 'Nadia Kowalski', years: '2010–2021', dept: 'Forensics Lab', role: 'Analyst', status: 'Transferred' },
+    { name: 'Gregory Vance', years: '2005–2019', dept: 'Traffic Division', role: 'Inspector', status: 'Retired' }
+  ],
+  c3Archive() {
+    setSceneBg(null);
+    document.getElementById('stage').innerHTML = `
+      <div class="monitor-stage animate-fade-in">
+        <img src="background/computer screen background.jfif" alt="Computer Monitor" class="monitor-bg-img" />
+        <div id="archiveMonitorViewport" class="monitor-viewport space-y-4">
+          <div class="border-b-2 border-slate-400/70 pb-2">
+            <div class="text-[11px] font-mono-doc font-bold text-blue-900 uppercase tracking-widest">CENTRAL POLICE DEPARTMENT — ARCHIVED PERSONNEL RECORDS</div>
+            <h2 class="text-lg sm:text-xl font-serif-noir font-bold text-slate-900">Former Employees Search</h2>
+          </div>
+          <input id="archiveFilter" oninput="Scenes.renderArchiveCards()" placeholder="Filter by name, position, or department..." class="w-full bg-white border-2 border-slate-400 rounded-lg px-3 py-2 font-mono-doc text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-blue-700" />
+          <div id="archiveCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    `;
+    Scenes.renderArchiveCards();
+  },
+  renderArchiveCards() {
+    const q = (document.getElementById('archiveFilter')?.value || '').toLowerCase();
+    document.getElementById('archiveCards').innerHTML = Scenes._archiveProfiles
+      .filter(p => `${p.name} ${p.role} ${p.dept} ${p.status}`.toLowerCase().includes(q))
+      .map(p => `<button onclick="Scenes.openArchiveProfile('${p.name}')" class="text-left bg-white border border-slate-400 hover:border-blue-700 hover:bg-blue-50 rounded-xl p-3.5 space-y-0.5 transition"><div class="font-serif-noir font-bold text-base text-slate-900">${p.name}</div><div class="text-xs font-mono-doc text-blue-800">${p.role} · ${p.years}</div><div class="text-xs font-mono-doc text-slate-600">${p.dept} — ${p.status}</div></button>`).join('');
+  },
+  openArchiveProfile(name) {
+    if (name !== 'Victor Hayes') { UI.toast('ARCHIVE', `${name} does not match the caller's clues.`); return; }
+    State.c3.victorFound = true;
+    Game.setSuspectNotes('Victor Hayes', ['Former Detective, Central Police Department (2001–2023).', 'Terminated for misconduct, unauthorized access, and evidence tampering.']);
+    Game.save();
+    const vp = document.getElementById('archiveMonitorViewport');
+    if (!vp) return;
+    vp.innerHTML = `
+      <div class="paper-sheet rounded-xl p-4 sm:p-6 space-y-4 animate-fade-in">
+        <div class="flex justify-between items-start border-b-2 border-red-900/40 pb-3 gap-3">
+          <div class="flex items-center gap-3.5">
+            <img src="Victor Hayes.jpeg" alt="Victor Hayes" class="w-16 h-16 sm:w-20 sm:h-20 rounded-lg object-cover border-2 border-stone-700 shadow-md shrink-0" />
+            <div>
+              <div class="text-[10px] sm:text-xs font-mono-doc font-bold text-red-900 tracking-widest">CONFIDENTIAL PERSONNEL FILE · ARCHIVED</div>
+              <h3 class="text-xl sm:text-2xl font-serif-noir font-bold text-stone-900">Victor Hayes</h3>
+            </div>
+          </div>
+          <button onclick="Scenes.c3Archive()" title="Back to search" class="text-stone-700 hover:text-red-900 text-2xl leading-none px-1">&times;</button>
+        </div>
+        <div class="font-mono-doc text-xs sm:text-sm text-stone-900 space-y-1.5">
+          <div><strong>Age:</strong> 48 | <strong>Years of Service:</strong> 2001–2023</div>
+          <div><strong>Former Position:</strong> Detective | <strong>Partner:</strong> Detective James Carter</div>
+          <div><strong>Status:</strong> Terminated — Misconduct, unauthorized access &amp; evidence tampering.</div>
+        </div>
+        <div class="flex flex-wrap justify-between items-center gap-2 pt-2">
+          <button onclick="Scenes.c3Archive()" class="bg-slate-200 hover:bg-slate-300 text-slate-900 border border-slate-500 px-4 py-2 rounded-lg text-xs font-bold uppercase">← Back to Archive</button>
+          <button onclick="Game.goTo('c3_carter')" class="bg-[#211b15] hover:bg-[#352b21] text-amber-100 px-6 py-2.5 rounded-lg text-xs font-bold uppercase">Speak to Detective Carter →</button>
+        </div>
+      </div>
+    `;
+  },
+  c3Carter() {
+    setSceneBg('background/detective office background.jfif');
+    document.getElementById('stage').innerHTML = `
+      <div class="noir-card max-w-3xl w-full rounded-2xl p-6 sm:p-8 space-y-5 animate-fade-in">
+        <div class="flex items-start gap-4 border-b border-amber-500/25 pb-4">
+          ${carterAvatar('w-14 h-14')}
+          <div class="space-y-2 font-mono-doc text-xs sm:text-sm text-stone-200">
+            <div class="text-amber-400 uppercase tracking-widest text-xs">Detective Carter</div>
+            <p>"He was a good detective once. But he couldn't accept that his career wasn't going the way he wanted. I suspected him. But I needed proof."</p>
+          </div>
+        </div>
+        <div class="flex justify-end"><button onclick="State.c3.carterDone=true; Game.save(); Game.goTo('c4_notice');" class="btn-noir px-7 py-3 rounded-xl text-xs uppercase">Call Adrian Cole →</button></div>
+      </div>
+    `;
+  },
+
+  /* ---------------- CHAPTER 04 — DIAL ADRIAN COLE ---------------- */
+  c4Notice() {
+    setSceneBg('background/detective office background.jfif');
+    Scenes._dialNum = '';
+    const dialKeys = [
+      { k: '1', x: 37.0, y: 37.2 }, { k: '2', x: 50.0, y: 37.2 }, { k: '3', x: 63.0, y: 37.2 },
+      { k: '4', x: 37.0, y: 46.8 }, { k: '5', x: 50.0, y: 46.8 }, { k: '6', x: 63.0, y: 46.8 },
+      { k: '7', x: 37.0, y: 56.2 }, { k: '8', x: 50.0, y: 56.2 }, { k: '9', x: 63.0, y: 56.2 },
+      { k: '0', x: 50.0, y: 65.2 }
+    ];
+    document.getElementById('stage').innerHTML = `
+      <div class="flex flex-col items-center justify-center space-y-3 animate-fade-in">
+        <div id="dialWrap" style="position:relative; display:inline-block; height:min(84vh, 740px); width:min(92vw, calc(min(84vh, 740px) * 0.78));">
+          <img id="dialImg" src="to call.jpg"
+            onerror="const list=['to call.png','part 3/to call.jpg','part 3/to call.png']; const i=Number(this.dataset.i||0); if(i<list.length){this.dataset.i=i+1; this.src=list[i];}"
+            alt="Dialer"
+            style="width:100%; height:100%; object-fit:contain; display:block;"
+            class="pointer-events-none drop-shadow-[0_25px_45px_rgba(0,0,0,0.9)]" />
+          <div id="dialDisplay" style="position:absolute; left:50%; top:24.5%; transform:translate(-50%,-50%); width:42%; text-align:center; font-family:'Courier Prime',monospace; font-size:clamp(14px,2.2vh,22px); font-weight:bold; color:#f8fafc; letter-spacing:0.06em; pointer-events:none;"></div>
+          <!-- Red Circle Digit Hotspots -->
+          <div id="dialHotspots">
+            ${dialKeys.map(d => `<button onclick="Scenes.dialPress('${d.k}')" aria-label="${d.k}" style="position:absolute; left:${d.x}%; top:${d.y}%; width:9.8%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; background:transparent; border:none; cursor:pointer;"></button>`).join('')}
+            <!-- Blue Circle Call Button -->
+            <button onclick="Scenes.dialSubmit()" aria-label="Call" style="position:absolute; left:50.0%; top:73.8%; width:10.5%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; background:transparent; border:none; cursor:pointer;"></button>
+            <!-- Green Circle Backspace Button -->
+            <button onclick="Scenes.dialPress('DEL')" aria-label="Delete" style="position:absolute; left:63.0%; top:73.8%; width:9.8%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; background:transparent; border:none; cursor:pointer;"></button>
+          </div>
+          <!-- Overlay button on top of phone screen.png -->
+          <button id="btnSendSmsAdrian" onclick="Scenes.c4SendSms()"
+            style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:56%;"
+            class="hidden btn-noir px-4 py-3 rounded-xl text-xs uppercase text-center shadow-2xl">
+            Let's send a message
+          </button>
+        </div>
+        <div id="dialCaption" class="text-xs font-mono-doc text-amber-300 bg-black/75 border border-amber-500/30 px-4 py-1.5 rounded-full">
+          Check your Detective's Notebook for Adrian Cole's number and call him.
+        </div>
+        <button id="btnEnterInterrog" onclick="State.c4.noticeSent=true; Game.save(); Game.goTo('c4_interrogation');" class="hidden btn-noir px-6 py-2.5 rounded-xl text-xs uppercase">Enter Interrogation Room →</button>
+      </div>
+    `;
+  },
+  dialPress(k) {
+    if (k === 'DEL') Scenes._dialNum = (Scenes._dialNum || '').slice(0, -1);
+    else if ((Scenes._dialNum || '').length < 15) Scenes._dialNum = (Scenes._dialNum || '') + k;
+    const disp = document.getElementById('dialDisplay');
+    if (disp) disp.textContent = Scenes._dialNum;
+  },
+  dialSubmit() {
+    const clean = (Scenes._dialNum || '').replace(/\D/g, '');
+    if (clean !== '15550124211' && clean !== '5550124211') {
+      return;
+    }
+    const img = document.getElementById('dialImg');
+    const disp = document.getElementById('dialDisplay');
+    const hs = document.getElementById('dialHotspots');
+    const cap = document.getElementById('dialCaption');
+    if (hs) hs.classList.add('hidden');
+    if (disp) disp.textContent = '';
+    if (img) {
+      img.dataset.i = '0';
+      img.onerror = function() {
+        const list = ['calling.png', 'part 3/calling.jpg', 'part 3/calling.png'];
+        const i = Number(this.dataset.i || 0);
+        if (i < list.length) { this.dataset.i = i + 1; this.src = list[i]; }
+      };
+      img.src = 'calling.jpg';
+    }
+    if (cap) cap.textContent = 'Calling Adrian Cole...';
+
+    const finishRing = () => {
+      if (State.scene !== 'c4_notice') return;
+      if (img) {
+        img.dataset.i = '0';
+        img.onerror = function() {
+          const list = ['phone/phone screen.png', 'items/phone screen.png'];
+          const i = Number(this.dataset.i || 0);
+          if (i < list.length) { this.dataset.i = i + 1; this.src = list[i]; }
+        };
+        img.src = 'phone screen.png';
+      }
+      if (cap) cap.textContent = 'No answer. Send him a message instead.';
+      document.getElementById('btnSendSmsAdrian')?.classList.remove('hidden');
+    };
+    const smsBtn = document.getElementById('btnSendSmsAdrian');
+    if (smsBtn) smsBtn.classList.add('hidden');
+    AudioEngine.play('part 3/phone-ringing-sound.mp3', {
+      onEnded: finishRing,
+      onError: () => AudioEngine.play('phone-ringing-sound.mp3', {
+        onEnded: finishRing,
+        onError: () => {
+          if (cap) cap.textContent = 'Audio could not autoplay. Waiting...';
+        }
+      })
+    });
+  },
+  c4SendSms() {
+    AudioEngine.stopAll();
+    const img = document.getElementById('dialImg');
+    if (img) {
+      img.dataset.i = '0';
+      img.onerror = function() {
+        const list = ['sms to.png', 'part 3/sms to.jpg', 'part 3/sms to.png'];
+        const i = Number(this.dataset.i || 0);
+        if (i < list.length) { this.dataset.i = i + 1; this.src = list[i]; }
+      };
+      img.src = 'sms to.jpg';
+    }
+    document.getElementById('btnSendSmsAdrian')?.classList.add('hidden');
+    document.getElementById('btnEnterInterrog')?.classList.remove('hidden');
+    const cap = document.getElementById('dialCaption');
+    if (cap) cap.textContent = 'Message sent! Adrian Cole agreed to come in.';
+  },
+
+  /* ---------------- CHAPTER 04 — ADRIAN COLE INTERROGATION ---------------- */
+  c4Interrogation() {
+    setSceneBg('background/interrogation room background.jfif');
+    const step = State.c4.intStep || 0;
+    const hist = State.c4.intHistory || [];
+
+    let buttons = '';
+    if (step === 0) buttons = `<button onclick="Scenes.c4IntPick(0)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"Thank you for coming, Mr. Cole."</button>`;
+    else if (step === 1) buttons = `
+      <button onclick="Scenes.c4IntPick(1)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"I'm conducting this interview."</button>
+      <button onclick="Scenes.c4IntPick(1)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"You must only answer my questions."</button>
+      <button onclick="Scenes.c4IntPick(1)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"He's busy."</button>`;
+    else if (step === 2) buttons = `
+      <button onclick="Scenes.c4IntPick(2)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"You can either leave or prove your innocence right now."</button>
+      <button onclick="Scenes.c4IntPick(2)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"You spoke to someone whose phone was found near the police station. We need to know why."</button>`;
+    else if (step === 3) buttons = `<button onclick="Scenes.c4IntPick(3)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"Detective Carter is not available. But I have the call records. Your number appears on the phone several times."</button>`;
+    else if (step === 4) buttons = `<button onclick="Scenes.c4IntPick(4)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"Then help me understand. Why were you meeting him at the Night Star Hotel?"</button>`;
+    else if (step === 5) buttons = `
+      <button onclick="Scenes.c4IntPick(51)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">1. "You can leave if you don't want to cooperate."</button>
+      <button onclick="Scenes.c4IntPick(52)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">2. "I have evidence connecting you to this investigation."</button>
+      <button onclick="Scenes.c4IntPick(53)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">3. "Please, just tell me everything."</button>`;
+    else if (step === 55) buttons = `<button onclick="Scenes.c4IntPick(52)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"I have evidence connecting you to this investigation."</button>`;
+    else if (step === 6) buttons = `<button onclick="Scenes.c4IntPick(6)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"Your hotel record. The photograph. And the calls from Victor Hayes's phone."</button>`;
+    else if (step === 7) buttons = `<button onclick="Scenes.c4IntPick(7)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"Then tell me why you met Carter."</button>`;
+    else if (step === 8) buttons = `<button onclick="Scenes.c4IntPick(8)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"Why did you meet outside the hotel?"</button>`;
+    else if (step === 9) buttons = `<button onclick="Scenes.c4IntPick(9)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"Why didn't he tell me?"</button>`;
+    else if (step === 10) buttons = `<button onclick="Scenes.c4IntPick(10)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"Are you saying Victor is behind everything?"</button>`;
+    else if (step === 11) buttons = `<button onclick="Scenes.c4IntPick(11)" class="btn-secondary text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm">"Why would he want me to find it?"</button>`;
+
+    document.getElementById('stage').innerHTML = `
+      <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-end animate-fade-in">
+        <div class="lg:col-span-5 flex flex-col items-center justify-end">
+          <div class="text-xs font-mono-doc tracking-widest uppercase text-amber-400 bg-black/75 border border-amber-500/30 px-3 py-1 rounded-full mb-2">Adrian Cole — Interrogation Room</div>
+          <img src="Adrian Cole person.png" alt="Adrian Cole" class="max-h-[380px] sm:max-h-[480px] w-auto object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.95)]" />
+        </div>
+        <div class="lg:col-span-7 noir-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div id="c4ChatScroll" class="space-y-2.5 max-h-[310px] overflow-y-auto pr-1 font-mono-doc text-xs sm:text-sm">
+            ${hist.length ? hist.map((m, i) => `
+              <div class="flex ${m.from === 'adrian' ? 'justify-start' : 'justify-end'}">
+                <div class="max-w-[88%] rounded-2xl px-4 py-2.5 ${m.from === 'adrian' ? 'bg-slate-900/95 border border-amber-500/40 text-amber-100' : 'bg-sky-950/90 border border-sky-500/40 text-sky-100'}">
+                  <div class="text-[10px] uppercase tracking-wider opacity-75 mb-0.5">${m.from === 'adrian' ? 'Adrian Cole' : Game.trainee()}</div>
+                  <div id="c4Msg_${i}">${m.text}</div>
+                </div>
+              </div>
+            `).join('') : '<div class="text-stone-400 italic text-xs">Begin the interrogation below.</div>'}
+          </div>
+          ${step !== 12 ? `<div class="grid grid-cols-1 gap-2">${buttons}</div>` : `<div class="flex justify-end"><button onclick="Scenes.c4Continue()" class="btn-noir px-7 py-3 rounded-xl text-xs uppercase">Continue →</button></div>`}
+        </div>
+      </div>
+    `;
+    if (hist.length) {
+      const last = hist.length - 1;
+      if (hist[last].from === 'adrian') Typewriter.run(document.getElementById(`c4Msg_${last}`), hist[last].text);
+    }
+    scrollChatBottom('c4ChatScroll');
+  },
+  c4IntPick(n) {
+    const h = State.c4.intHistory || [];
+    const push = (t, a, nextStep) => { h.push({from:'trainee',text:t}, {from:'adrian',text:a}); State.c4.intStep = nextStep; };
+    if (n === 0) push('Thank you for coming, Mr. Cole.', 'Where is Detective Carter?', 1);
+    else if (n === 1) push("I'm conducting this interview.", "Then we're done here.", 2);
+    else if (n === 2) push('You spoke to someone whose phone was found near the police station. We need to know why.', 'I told you. I only speak to Carter.', 3);
+    else if (n === 3) push('Detective Carter is not available. But I have the call records. Your number appears on the phone several times.', "That doesn't prove anything.", 4);
+    else if (n === 4) push('Then help me understand. Why were you meeting him at the Night Star Hotel?', "I don't know what you're talking about.", 5);
+    else if (n === 51) push("You can leave if you don't want to cooperate.", 'Oh my goodness, why call me in at all, then?', 55);
+    else if (n === 53) push('Please, just tell me everything.', 'Oh my goodness, why call me in at all, then?', 55);
+    else if (n === 52) push('I have evidence connecting you to this investigation.', 'Evidence? What evidence?', 6);
+    else if (n === 6) push("Your hotel record. The photograph. And the calls from Victor Hayes's phone.", 'Victor Hayes? I know enough to stay away from him.', 7);
+    else if (n === 7) push('Then tell me why you met Carter.', 'Because he asked me to help with an investigation. I was giving him information about a group of people selling confidential police records.', 8);
+    else if (n === 8) push('Why did you meet outside the hotel?', "Because I didn't trust anyone inside the department. And neither did Carter.", 9);
+    else if (n === 9) push("Why didn't he tell me?", 'Because he was protecting you. If Victor knew you were involved, you could become his next target.', 10);
+    else if (n === 10) push('Are you saying Victor is behind everything?', "I can't prove that yet. But he has been trying to destroy Carter for years. He wanted Carter to look guilty. And he wanted you to find the evidence.", 11);
+    else if (n === 11) push('Why would he want me to find it?', "Because you're the one person Carter trusts.", 12);
+    State.c4.intHistory = h;
+    Game.save();
+    Scenes.c4Interrogation();
+  },
+  c4Continue() {
+    Game.addEvidence('victor_term', 'Victor Hayes Termination Record', 'Terminated on 14 March, 2023 for misconduct and unauthorized access.');
+    Game.goTo('c4_grammar');
+  },
+  c4Grammar() {
+    Scenes.renderGrammarCheck({
+      heading: 'Grammar: Find the Mistake',
+      sub: 'Rewrite the corrected verb phrase for each sentence.',
+      items: [
+        { pre: '1. Victor enjoys to create problems → ', post: '', ans: ['enjoys creating', 'creating'] },
+        { pre: '2. Adrian refused answering the question → ', post: '', ans: ['refused to answer', 'to answer'] },
+        { pre: '3. The trainee made Adrian to speak → ', post: '', ans: ['made adrian speak', 'adrian speak'] },
+        { pre: '4. Carter wants the truth come out → ', post: '', ans: ['wants the truth to come out', 'to come out'] },
+        { pre: '5. The officer let him to leave → ', post: '', ans: ['let him leave', 'him leave'] }
+      ],
+      storageKey: 'c4_g',
+      onPass: () => { State.c4.grammarDone=true; Game.save(); Game.goTo('c5_office'); }
+    });
+  },
+
+  /* ---------------- CHAPTER 05 ---------------- */
+  c5Office() {
+    setSceneBg('background/detective office background.jfif');
+    document.getElementById('stage').innerHTML = `
+      <div class="noir-card max-w-3xl w-full rounded-2xl p-6 sm:p-8 space-y-5 animate-fade-in">
+        <div class="flex items-start gap-4 border-b border-amber-500/25 pb-4">
+          ${carterAvatar('w-14 h-14')}
+          <div class="space-y-2 font-mono-doc text-xs sm:text-sm text-stone-200">
+            <div class="text-amber-400 uppercase tracking-widest text-xs">Detective Carter — Office</div>
+            <p>"I knew Victor was watching the department. Someone used my credentials to make it look like I opened the missing file."</p>
+          </div>
+        </div>
+        <div class="flex justify-end"><button onclick="State.c5.officeDone=true; Game.save(); Game.goTo('c5_board');" class="btn-noir px-7 py-3 rounded-xl text-xs uppercase">Open Evidence Board →</button></div>
+      </div>
+    `;
+  },
+  c5Board() {
+    setSceneBg('background/investigation board background.jfif');
+    document.getElementById('stage').innerHTML = `
+      <div class="noir-card max-w-4xl w-full rounded-2xl p-6 sm:p-8 space-y-5 animate-fade-in">
+        <div class="border-b border-red-500/35 pb-3"><div class="text-xs font-mono-doc text-red-400 uppercase tracking-widest">EVIDENCE BOARD</div><h2 class="text-2xl font-serif-noir font-bold text-stone-100">Connect the Case</h2></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-900/85 border border-slate-700 rounded-xl p-4 space-y-2">
+            <div class="text-sm font-bold text-amber-300">Who had a reason to frame Carter?</div>
+            ${['Adrian Cole', 'Victor Hayes', 'Detective Carter'].map(o => `<button onclick="Scenes.c5BoardQ(1,'${o}')" class="btn-secondary w-full text-left px-3 py-2 rounded-lg text-xs">${o}</button>`).join('')}
+            <div id="bFb1" class="text-xs font-mono-doc min-h-[16px]"></div>
+          </div>
+          <div class="bg-slate-900/85 border border-slate-700 rounded-xl p-4 space-y-2">
+            <div class="text-sm font-bold text-amber-300">Why did Victor want to make Carter look guilty?</div>
+            ${['He wanted to protect Adrian.', "He wanted revenge and wanted Carter's position.", 'He wanted to leave the country.'].map((o, idx) => `<button onclick="Scenes.c5BoardQ(2,${idx})" class="btn-secondary w-full text-left px-3 py-2 rounded-lg text-xs">${o}</button>`).join('')}
+            <div id="bFb2" class="text-xs font-mono-doc min-h-[16px]"></div>
+          </div>
+        </div>
+        <div class="flex justify-end"><button id="btnC5Call" onclick="Game.goTo('c5_call')" class="${State.c5.boardQ1 && State.c5.boardQ2 ? '' : 'hidden'} btn-noir px-7 py-3 rounded-xl text-xs uppercase">Answer Final Call →</button></div>
+      </div>
+    `;
+  },
+  c5BoardQ(n, val) {
+    if (n === 1) { State.c5.boardQ1 = val === 'Victor Hayes'; document.getElementById('bFb1').innerHTML = State.c5.boardQ1 ? '<span class="text-emerald-400">✓ Correct.</span>' : '<span class="text-red-400">✗ Try again.</span>'; }
+    else { State.c5.boardQ2 = val === 1; document.getElementById('bFb2').innerHTML = State.c5.boardQ2 ? '<span class="text-emerald-400">✓ Correct.</span>' : '<span class="text-red-400">✗ Try again.</span>'; }
+    Game.save();
+    if (State.c5.boardQ1 && State.c5.boardQ2) document.getElementById('btnC5Call').classList.remove('hidden');
+  },
+  c5Call() {
+    setSceneBg('background/detective office background.jfif');
+    document.getElementById('stage').innerHTML = `
+      <div class="noir-card max-w-3xl w-full rounded-2xl p-6 sm:p-8 space-y-5 font-mono-doc text-xs sm:text-sm animate-fade-in">
+        <div class="flex items-center gap-4 border-b border-red-500/35 pb-4">
+          <img src="Victor Hayes person.jpeg" alt="Victor Hayes" class="w-16 h-16 rounded-full object-cover border-2 border-red-500 shrink-0 shadow-lg" />
+          <div>
+            <div class="text-xs text-red-400 uppercase tracking-widest animate-pulse">INCOMING CALL — VICTOR HAYES</div>
+            <div class="text-lg font-serif-noir font-bold text-stone-100">Final Confrontation</div>
+          </div>
+        </div>
+        <div class="space-y-3 bg-black/50 border border-red-500/30 rounded-xl p-4">
+          <div class="flex items-start gap-3">
+            <img src="Victor Hayes person.jpeg" alt="Victor Hayes" class="w-9 h-9 rounded-full object-cover border border-red-500 shrink-0" />
+            <div class="text-red-200"><strong>Victor Hayes:</strong> "So, you've put the pieces together. I have to admit, I underestimated you."</div>
+          </div>
+          <div class="flex items-start gap-3 flex-row-reverse">
+            ${avatarSvg(Game.trainee().slice(0,2).toUpperCase(), '#38bdf8', 'w-9 h-9')}
+            <div class="text-sky-200 text-right"><strong>${Game.trainee()}:</strong> "You framed Carter. We have your phone and the evidence of your unauthorized access."</div>
+          </div>
+        </div>
+        <div class="flex justify-end"><button onclick="State.c5.callDone=true; Game.save(); Game.goTo('c5_forensics');" class="btn-noir px-7 py-3 rounded-xl text-xs uppercase">See the Full Truth →</button></div>
+      </div>
+    `;
+  },
+  c5Forensics() {
+    setSceneBg('background/detective office background.jfif');
+    document.getElementById('stage').innerHTML = `
+      <div class="noir-card max-w-3xl w-full rounded-2xl p-6 sm:p-8 space-y-5 animate-fade-in">
+        <div class="paper-sheet rounded-xl p-6 space-y-3">
+          <div class="text-xs font-mono-doc font-bold text-red-900 uppercase tracking-widest">FINAL CASE SUMMARY — THE FULL TRUTH</div>
+          <p class="font-typewriter text-sm sm:text-base text-stone-900 leading-relaxed">
+            Victor Hayes orchestrated the entire conspiracy to frame Detective Carter and destroy his career.
+            First, he convinced <strong>Daniel Reed</strong> to steal the diamond necklace. Then he paid <strong>Mark Evans</strong> to cover for Daniel from inside the police station.
+            When both accomplices were exposed and arrested, Victor tried one final trap to frame Detective Carter himself — using cloned credentials and anonymous tips.
+            Thanks to detective trainee <strong>${Game.trainee()}</strong>, his plan failed completely.
+          </p>
+        </div>
+        <div class="flex justify-center py-2">
+          <img src="necklace.png" alt="Recovered Diamond Necklace" class="max-h-44 w-auto object-contain drop-shadow-[0_12px_28px_rgba(242,197,124,0.35)]" />
+        </div>
+        <div class="flex justify-end"><button onclick="State.c5.forensicsDone=true; Game.save(); Game.goTo('ending');" class="btn-noir px-7 py-3 rounded-xl text-xs uppercase">Close Case →</button></div>
+      </div>
+    `;
+  },
+  ending() {
+    setSceneBg(null);
+    document.getElementById('stage').innerHTML = `
+      <div class="fixed inset-0 bg-black flex flex-col items-center justify-center px-4 text-center z-20">
+        <div class="max-w-2xl space-y-6 flex flex-col items-center">
+          <h1 class="ending-line text-4xl sm:text-6xl font-serif-noir font-extrabold tracking-wider text-stone-100" style="animation-delay:0.4s">THE DOUBLE AGENT</h1>
+          <div class="border-4 border-emerald-500 text-emerald-400 font-typewriter text-3xl sm:text-5xl px-8 py-3 rounded-lg tracking-widest animate-stamp shadow-[0_0_40px_rgba(16,185,129,0.35)] bg-black/70" style="animation-delay:1.2s">
+            CASE SOLVED
+          </div>
+          <img src="necklace.png" alt="Recovered Diamond Necklace" class="ending-line max-h-44 w-auto object-contain drop-shadow-[0_0_30px_rgba(242,197,124,0.4)]" style="animation-delay:1.8s" />
+          <p class="ending-line font-typewriter text-base sm:text-xl text-stone-300" style="animation-delay:2.3s">Thank you, ${Game.trainee()}. Justice is served.</p>
+          <div class="ending-line pt-4" style="animation-delay:2.9s"><button onclick="Game.reset()" class="btn-secondary px-6 py-2.5 rounded-xl text-xs uppercase tracking-widest">Play Again</button></div>
+        </div>
+      </div>
+    `;
+  },
+
+  /* ---------------- SHARED GRAMMAR CHECKER ---------------- */
+  renderGrammarCheck({ heading, sub, items, storageKey, onPass }) {
+    document.getElementById('stage').innerHTML = `
+      <div class="noir-card max-w-3xl w-full rounded-2xl p-6 sm:p-8 space-y-5 animate-fade-in">
+        <div class="border-b border-amber-500/30 pb-3">
+          <div class="text-xs font-mono-doc text-amber-400 uppercase tracking-widest">Inter-Chapter Grammar</div>
+          <h2 class="text-2xl font-serif-noir font-bold text-stone-100">${heading}</h2>
+          <p class="text-xs sm:text-sm text-stone-400 mt-1">${sub}</p>
+        </div>
+        <div class="space-y-3 font-typewriter text-sm sm:text-base text-stone-100">
+          ${items.map((it, idx) => `<div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 flex flex-wrap items-center gap-2"><span>${it.pre}</span><input id="${storageKey}_${idx}" type="text" placeholder="type answer..." class="bg-black/70 border-b-2 border-amber-400 px-2.5 py-1 text-amber-300 text-sm w-48 focus:outline-none" /><span>${it.post}</span></div>`).join('')}
+        </div>
+        <div id="gramFb" class="text-xs sm:text-sm font-mono-doc min-h-[20px]"></div>
+        <div class="flex justify-end gap-3">
+          <button id="btnGramShow" class="btn-secondary px-4 py-2.5 rounded-xl text-xs uppercase">Show Answers</button>
+          <button id="btnGramReset" class="btn-secondary px-5 py-2.5 rounded-xl text-xs uppercase">Retry</button>
+          <button id="btnGramCheck" class="btn-noir px-7 py-3 rounded-xl text-xs uppercase">Check Answers</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('btnGramShow').onclick = () => UI.askShowAnswers(() => items.forEach((it, idx) => { const el = document.getElementById(`${storageKey}_${idx}`); if (el) el.value = it.ans[0]; }));
+    document.getElementById('btnGramReset').onclick = () => { items.forEach((_, idx) => { document.getElementById(`${storageKey}_${idx}`).value = ''; }); document.getElementById('gramFb').innerHTML = ''; };
+    document.getElementById('btnGramCheck').onclick = () => {
+      const wrong = [];
+      items.forEach((it, idx) => { if (!it.ans.includes(norm(document.getElementById(`${storageKey}_${idx}`).value))) wrong.push(idx + 1); });
+      const fb = document.getElementById('gramFb');
+      if (!wrong.length) { fb.innerHTML = '<span class="text-emerald-400 font-bold">✓ All answers correct!</span>'; setTimeout(onPass, 550); }
+      else fb.innerHTML = `<span class="text-red-400">✗ Check item(s): ${wrong.join(', ')}.</span>`;
+    };
+  }
+};
+
+window.onload = () => {
+  Game.load();
+  Game.render();
+};
+</script>
+</body>
+</html>
